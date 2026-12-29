@@ -55,6 +55,7 @@ test('details count what each tool keeps, singular and plural', () => {
   assert.equal(detail('score', { sheets: [{}, {}] }), '2 score sheets');
   assert.equal(detail('timer', { players: [{}, {}, {}] }), '3 players');
   assert.equal(detail('rail-baron', { players: [{}, {}, {}, {}] }), '4 players');
+  assert.equal(detail('smashup', { sets: ['core'] }), '1 set');
   assert.equal(detail('preview-count', 5), '5 at a time');
   assert.equal(detail('timer-sound', true), 'Sound on');
   assert.equal(detail('timer-sound', false), 'Sound off');
@@ -64,7 +65,7 @@ test('details count what each tool keeps, singular and plural', () => {
 });
 
 test('a corrupt or oddly shaped value never throws, it just has no detail', () => {
-  for (const name of ['packs', 'library', 'encounter', 'score', 'timer', 'dice-history', 'rail-baron']) {
+  for (const name of ['packs', 'library', 'encounter', 'score', 'timer', 'dice-history', 'rail-baron', 'smashup']) {
     for (const raw of ['{not json', 'null', '"text"', '{}', '7']) {
       const [row] = inventory([[`th:${name}:v1`, raw]]);
       assert.equal(row.detail, '', `${name} = ${raw}`);

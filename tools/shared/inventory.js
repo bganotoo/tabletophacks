@@ -87,6 +87,13 @@ const KNOWN = [
     detail: (v) => (Array.isArray(v?.players) ? plural(v.players.length, 'player') : ''),
   },
   {
+    name: 'smashup',
+    tool: 'Smash Up Helper',
+    href: '/games/smashup/',
+    label: 'Your sets and line-ups',
+    detail: (v) => (Array.isArray(v?.sets) ? plural(v.sets.length, 'set') : ''),
+  },
+  {
     name: 'notices',
     tool: null,
     href: null,

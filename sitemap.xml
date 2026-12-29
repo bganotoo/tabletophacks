@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Hand-maintained; eleven static URLs. Directory form (trailing slash) is
+<!-- Hand-maintained; twelve static URLs. Directory form (trailing slash) is
      canonical throughout, matching every <link rel="canonical"> on the site.
      No <lastmod>: a hand-written one is stale within a week, and a stale
      lastmod is worse than none. seo.test.js asserts this list matches the
@@ -42,6 +42,11 @@
   </url>
   <url>
     <loc>https://tabletophacks.com/games/rail-baron/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tabletophacks.com/games/smashup/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

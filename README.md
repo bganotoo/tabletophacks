@@ -13,6 +13,7 @@ A static site of browser-based tools for tabletop gaming, live at **tabletophack
 - **[Game Timer](tools/timer/)** — a chess-clock turn timer for board games and RPGs.
 - **[Score Tracker](tools/score/)** — a multi-player score sheet that totals as you go.
 - **[Rail Baron Helper](games/rail-baron/)** — rolls destinations and looks up trip payoffs for the board game Rail Baron.
+- **[Smash Up Helper](games/smashup/)** — suggests balanced faction pairings for the card game Smash Up, with a strategy for each.
 - **[Syntax Reference](tools/reference/)** — every piece of template syntax, each with a live example you can reroll.
 
 ## Running locally

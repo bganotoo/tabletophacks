@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Smash Up Helper — Tabletop Hacks</title>
+
+    <meta content="A free Smash Up faction picker: balanced pairings for 2 to 4 players, each with a difficulty, a strategy, and a silly name. Pick the sets you own." name="description" />
+    <link href="https://tabletophacks.com/games/smashup/" rel="canonical" />
+
+    <meta content="website" property="og:type" />
+    <meta content="Tabletop Hacks" property="og:site_name" />
+    <meta content="Smash Up Helper — Tabletop Hacks" property="og:title" />
+    <meta content="A free Smash Up faction picker: balanced pairings for 2 to 4 players, each with a difficulty, a strategy, and a silly name. Pick the sets you own." property="og:description" />
+    <meta content="https://tabletophacks.com/games/smashup/" property="og:url" />
+    <meta content="https://tabletophacks.com/og-image.png" property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content="The Tabletop Hacks d20 mark beside the words &quot;Tools for the table. No app required.&quot;" property="og:image:alt" />
+    <meta content="summary_large_image" name="twitter:card" />
+
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="/site.webmanifest" rel="manifest" />
+    <meta content="#0d0d1a" name="theme-color" />
+
+    <link href="../../tools/shared/tools.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="app.js" type="module"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Tabletop Hacks Smash Up Helper",
+        "url": "https://tabletophacks.com/games/smashup/",
+        "description": "A free Smash Up faction picker: balanced pairings for 2 to 4 players, each with a difficulty, a strategy, and a silly name. Pick the sets you own.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="tool-header">
+      <a class="home-link" href="../../">Tabletop <span class="accent">Hacks</span></a>
+      <h1>Smash Up Helper</h1>
+      <nav class="tool-nav">
+        <a href="../../tools/dice/">Dice →</a>
+        <a href="../../tools/timer/">Timer →</a>
+        <a href="../../tools/score/">Score →</a>
+      </nav>
+    </header>
+    <main class="main-panel su-panel">
+      <section id="deal-view" aria-label="Pairings">
+        <div class="su-controls">
+          <fieldset class="su-players">
+            <legend>Players</legend>
+            <label><input type="radio" name="players" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="players" value="3" /><span>3</span></label>
+            <label><input type="radio" name="players" value="4" /><span>4</span></label>
+          </fieldset>
+          <button class="btn btn-primary" id="deal-btn" type="button">Deal new options</button>
+          <a class="btn" href="#settings">Sets and factions<span class="su-pool" id="pool-count"></span></a>
+        </div>
+        <div class="su-options" id="options" role="group" aria-label="Line-up options"></div>
+        <p class="su-setup" id="setup-note"></p>
+        <ul class="su-pairs" id="pairs"></ul>
+        <p class="gen-subtitle">
+          Balance is an estimate. It combines each faction’s strength with how well
+          the two halves work together. Strengths come from one published 100-game
+          log where there is one, and from reading the cards for newer factions.
+          Titans are not counted.
+        </p>
+      </section>
+
+      <section id="settings-view" aria-labelledby="settings-heading" hidden>
+        <div class="su-settings-head">
+          <h2 id="settings-heading" tabindex="-1">Sets and factions</h2>
+          <a class="btn btn-primary" href="#">Done</a>
+        </div>
+        <p class="gen-subtitle">Tick the sets you own, then untick any faction you do not want dealt.</p>
+        <div class="su-settings-actions">
+          <button class="btn btn-small" id="all-sets-btn" type="button">Select every set</button>
+          <button class="btn btn-small" id="base-only-btn" type="button">Base game only</button>
+          <button class="btn btn-small" id="enable-all-btn" type="button">Re-enable all factions</button>
+          <span id="settings-count" role="status"></span>
+        </div>
+        <div class="su-sets" id="sets"></div>
+      </section>
+
+      <p class="gen-subtitle">
+        An unofficial helper; you still need the card game. Faction details are from
+        the <a href="https://smashup.fandom.com/wiki/Category:Factions" rel="noopener">Smash Up Wiki</a>.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/your-data/">Your data</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <p>tabletophacks.com</p>
+    </footer>
+  </body>
+</html>

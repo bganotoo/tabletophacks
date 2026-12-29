@@ -1,0 +1,105 @@
+/* Smash Up Helper. Extends tools/shared/tools.css. */
+
+.su-panel { max-width: 1100px; margin: 0 auto; }
+.su-panel a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.su-panel .gen-subtitle { max-width: 44rem; margin-top: 1.25rem; }
+.su-panel .gen-subtitle a { color: var(--accent-light); }
+
+/* ── Controls ───────────────────────────────── */
+.su-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+.su-pool { color: var(--text-muted); white-space: pre; }
+
+.su-players { display: flex; align-items: center; gap: 0.35rem; border: 0; }
+.su-players legend { float: left; margin-right: 0.5rem; color: var(--text-muted); font-size: 0.875rem; }
+.su-players label { position: relative; cursor: pointer; }
+.su-players input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.su-players span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.su-players :checked + span { border-color: var(--accent); color: var(--accent-light); }
+.su-players :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.su-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.su-option {
+  min-height: 44px;
+  padding: 0.5rem 0.25rem;
+  font: inherit;
+  line-height: 1.3;
+  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.su-option strong, .su-option span { display: block; }
+.su-option span { color: var(--text-muted); font-size: 0.8rem; }
+.su-option:hover { background: var(--card-hover); }
+.su-option[aria-pressed="true"] { border-color: var(--accent); }
+.su-option[aria-pressed="true"] strong { color: var(--accent-light); }
+
+.su-setup { margin-top: 0.75rem; font-size: 0.875rem; color: var(--accent-light); }
+.su-setup:empty { display: none; }
+
+/* ── Pairs ──────────────────────────────────── */
+.su-pairs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.su-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.su-name { font-size: 1.35rem; line-height: 1.25; text-wrap: balance; }
+.su-naming { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.su-naming > div { min-width: 0; overflow-wrap: anywhere; }
+.su-card .su-alts { margin-top: 0.15rem; font-size: 0.875rem; color: var(--text-muted); }
+.su-card .su-naming .su-refresh { flex: none; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 1.25rem; line-height: 1; }
+.su-factions { margin-top: 0.5rem; font-weight: 700; color: var(--accent-light); }
+.su-factions span { color: var(--text-muted); }
+.su-card h3 { margin: 1rem 0 0.25rem; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+.su-card p { font-size: 0.925rem; line-height: 1.5; }
+.su-card h3 ~ p + p { margin-top: 0.5rem; }
+.su-card .btn { margin-top: 1rem; }
+
+.su-meters { display: grid; gap: 0.25rem; margin-top: 0.9rem; font-size: 0.85rem; }
+.su-meter { display: grid; grid-template-columns: 5rem 1fr; align-items: center; }
+.su-meter dt { color: var(--text-muted); }
+.su-meter dd { display: flex; align-items: center; gap: 0.6rem; }
+.su-pips { display: flex; gap: 0.2rem; }
+.su-pips span { width: 1rem; height: 0.5rem; border-radius: 2px; background: var(--border); }
+.su-pips .su-full { background: var(--accent); }
+.su-pips .su-half { background: linear-gradient(90deg, var(--accent) 50%, var(--border) 50%); }
+
+/* ── Settings ───────────────────────────────── */
+.su-settings-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.su-settings-head h2 { font-size: 1.35rem; outline: none; }
+.su-panel .su-settings-head + .gen-subtitle { margin-top: 0.25rem; }
+.su-settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+.su-settings-actions span { font-size: 0.875rem; color: var(--text-muted); }
+
+.su-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.75rem; align-items: start; }
+.su-set { padding: 0.5rem 1rem 0.75rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.su-set:has(> .su-check :checked) { border-color: var(--accent); }
+.su-check { display: flex; align-items: center; gap: 0.6rem; min-height: 36px; cursor: pointer; }
+.su-check input { flex: none; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.su-set > .su-check { font-weight: 700; }
+.su-year { margin-left: auto; font-weight: 400; font-size: 0.8rem; color: var(--text-muted); }
+.su-members { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding-left: 1.7rem; font-size: 0.875rem; line-height: 1.25; }
+.su-members .su-check:has(:disabled) { color: var(--text-muted); cursor: default; }
+
+@media (pointer: coarse) {
+  .su-check { min-height: 44px; }
+}
