@@ -36,10 +36,15 @@ const SLIPS = [
   /\b(?:she|he) (?:never |plainly |always )?(?:explain|keep|hold|smile|touch|know|let|say|hide|light|claim|appear|take|want|think|own|meet|work|insist|die)\b/i,
 ];
 
-/** Names and titles that belong to the other gender. */
+/** Words of the names and titles for one gender; "Old Man" gives Old and Man. */
+const nameWords = (g) => new Set([...words(`first-name-${g}`), ...words(`honorific-${g}`)].flatMap((t) => t.split(' ')));
+const male = nameWords('m');
+const female = nameWords('f');
+
+/** Name words that belong only to the other gender (Wren and Old are both). */
 const OTHER = {
-  she: new Set([...words('first-name-m'), ...words('honorific-m')]),
-  he: new Set([...words('first-name-f'), ...words('honorific-f')]),
+  she: new Set([...male].filter((w) => !female.has(w))),
+  he: new Set([...female].filter((w) => !male.has(w))),
   they: new Set(),
 };
 
@@ -79,6 +84,28 @@ test('without a chosen set, every pronoun set comes up', () => {
   assert.deepEqual([...seen].sort(), ['he/him', 'she/her', 'they/them']);
 });
 
+test('men slightly outnumber women, and neutral stays under 5%', () => {
+  const weight = (table, pick) => registry.getTable(table).filter(pick).reduce((sum, e) => sum + e.weight, 0);
+  const share = (table) => {
+    const total = weight(table, () => true);
+    const m = weight(table, (e) => e.tags.includes('m') || e.tags.includes('he'));
+    const f = weight(table, (e) => e.tags.includes('f') || e.tags.includes('she'));
+    return { m: m / total, f: f / total, neutral: (total - m - f) / total };
+  };
+  for (const table of ['pronoun', 'first-name', 'honorific']) {
+    const { m, f, neutral } = share(table);
+    assert.ok(m > f && m - f < 0.03,`${table}: ${m} male vs ${f} female`);
+    assert.ok(neutral < 0.05, `${table}: ${neutral} neutral`);
+  }
+  // the name dispatchers weigh each list by its size, so every name is equally likely
+  for (const table of ['first-name', 'honorific']) {
+    for (const entry of registry.getTable(table)) {
+      const list = entry.text.slice(1, -1);
+      assert.equal(entry.weight, registry.getTable(list).length, `${table} → ${list}`);
+    }
+  }
+});
+
 test('a person table run on its own falls back to they/them', () => {
   for (const seed of SEEDS.slice(0, 60)) {
     for (const table of ['npc-quirk', 'npc-motivation', 'npc-secret', 'quest-twist-patron']) {
@@ -107,7 +134,7 @@ test('every pronoun set carries every form the helper tables use', () => {
 });
 
 test('rerolling a field keeps the person; rerolling the name keeps the pronouns', () => {
-  const she = new Set([...words('first-name-m'), ...words('honorific-m')]);
+  const she = OTHER.she;
   for (const seed of SEEDS.slice(0, 30)) {
     const { value, tree } = gen.runTraced('npc', { seed, vars: { pronouns: 'she' } });
     for (let k = 0; k < 4; k++) {

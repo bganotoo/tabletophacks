@@ -8,11 +8,11 @@ Generated people get she/her, he/him, or they/them, and everything about them ag
 
 ## Model
 
-The person is a pronoun set, drawn once per template into `@p`; the name is picked to fit it. Drawing the set first, not reading it off the name, is what keeps rerolls consistent: rerolling the name draws a new name for the same person, and rerolling any other field keeps their pronouns. Every result agrees either way, and `pronoun` weights (45/45/10) set the mix.
+The person is a pronoun set, drawn once per template into `@p`; the name is picked to fit it. Drawing the set first, not reading it off the name, is what keeps rerolls consistent: rerolling the name draws a new name for the same person, and rerolling any other field keeps their pronouns. Every result agrees either way, and `pronoun` weights (49 he / 48 she / 3 they) set the mix.
 
 - `pronoun` (`common.json`): one entry per set, tagged `she`/`he`/`they`. Variants hold each form (`they`, `them`, `their`, `theirs`, `themselves`, `are`, `were`, `have`, `do`, `s`, `es`) plus `avoid`, the name tag that set never takes (`m`, `f`, or `none`).
 - Helper tables `they`, `their`, `s`, … are each `{pronoun#they@?p.<form>}`: @p's form, or they/them when no person is in scope. That keeps every sub-table runnable on its own (the picker's `npc-quirk`, `data.test.js`, custom packs that reference it).
-- `first-name` and `honorific` are dispatchers over `-f`/`-m`/`-any` lists, weighted by list size so an unfiltered lookup keeps its old odds. `kin` and `authority` carry `f`/`m` tags.
+- `first-name` and `honorific` are dispatchers over `-f`/`-m`/`-any` lists, weighted by list size so every name is equally likely. Unisex names and titles sit in both `-f` and `-m` (with gendered forms like Old Man / Old Lady where they read naturally); `-any` keeps only a few, under 5% of the weight. `kin` and `authority` carry `f`/`m` tags.
 - `subject-name` is `person-name` with `#!@p.avoid` on every name part. Only the person's own name uses it, so other people mentioned in their lines keep the full name pool.
 - `npc` and `quest` start with `"$with": "{pronoun#$pronouns@p}"`; a caller can pick the set with `vars: { pronouns: 'she' }`.
 

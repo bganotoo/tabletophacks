@@ -1,5 +1,6 @@
 {
   "adjective": [
+    { "text": "fricked up", "tags": ["condition"] },
     { "text": "rusty", "tags": ["condition"], "weight": 2 },
     { "text": "gleaming", "tags": ["condition"] },
     { "text": "broken", "tags": ["condition"] },
@@ -615,9 +616,9 @@
     "a single footstep, then nothing"
   ],
   "first-name": [
-    { "text": "{first-name-f}", "tags": ["f"], "weight": 55 },
-    { "text": "{first-name-m}", "tags": ["m"], "weight": 54 },
-    { "text": "{first-name-any}", "weight": 21 }
+    { "text": "{first-name-f}", "tags": ["f"], "weight": 146 },
+    { "text": "{first-name-m}", "tags": ["m"], "weight": 148 },
+    { "text": "{first-name-any}", "weight": 3 }
   ],
   "first-name-f": [
     "Maeve", "Tilda", "Ysolde", "Adra", "Petra", "Nyssa", "Bryda", "Edda",
@@ -626,7 +627,20 @@
     "Nadia", "Tamsin", "Verity", "Anwen", "Dagmar", "Freya", "Ilse", "Kyra",
     "Morwen", "Ottoline", "Piety", "Sorcha", "Ursel", "Wilda", "Zorah", "Brisa",
     "Delphine", "Hedda", "Juniper", "Linnea", "Neriah", "Prue", "Signe", "Ottilie",
-    "Aldith", "Fenna", "Hazel", "Jessamine", "Nessa", "Ravenna", "Verena"
+    "Aldith", "Fenna", "Hazel", "Jessamine", "Nessa", "Ravenna", "Verena",
+    "Neval", "Selby", "Wren", "Hollis", "Kestrel", "Pell", "Rowan", "Sable",
+    "Yarrow", "Zephyr", "Gwynn", "Joss", "Eirian", "Gale", "Bevin", "Deryn",
+    "Lark", "Peregrine",
+    "Agnes", "Bess", "Clara", "Edith", "Elin", "Ada", "Mabel", "Rosa",
+    "Hilda", "Ida", "Ivy", "Lena", "Mara", "Maren", "Marta", "Nell",
+    "Nora", "Oda", "Rhea", "Sabine", "Tessa", "Vera", "Yara", "Alma",
+    "Cora", "Dora", "Ella", "Enid", "Etta", "Fern", "Flora", "Gilda",
+    "Greer", "Helga", "Iris", "Jana", "Kara", "Lise", "Lotte", "Magda",
+    "Marit", "Mina", "Nan", "Odile", "Olwen", "Pia", "Ruth", "Saffi",
+    "Senna", "Tova", "Ulla", "Wenna", "Bettina", "Celia", "Dulcie", "Elda",
+    "Gwen", "Hanna", "Maud", "Nina", "Orla", "Poppy", "Rilla", "Selma",
+    "Thora", "Viola", "Willa", "Bryony", "Linnet", "Rowena", "Sybil", "Elowen",
+    "Winifred"
   ],
   "first-name-m": [
     "Berrin", "Oswin", "Corwen", "Fenwick", "Lorcan", "Haldor", "Alric", "Cael",
@@ -635,15 +649,26 @@
     "Ulric", "Wystan", "Brock", "Ciaran", "Ewan", "Halden", "Leof", "Nyle",
     "Rennick", "Thane", "Vidar", "Yestin", "Ansel", "Caedmon", "Fendrel", "Ivo",
     "Kael", "Maddox", "Odell", "Roderic", "Tobias", "Vance", "Cregan", "Emrys",
-    "Godric", "Iban", "Kolman", "Mabon", "Orrin", "Sten"
+    "Godric", "Iban", "Kolman", "Mabon", "Orrin", "Sten", "Aldwin", "Edric",
+    "Neval", "Selby", "Wren", "Hollis", "Kestrel", "Pell", "Rowan", "Sable",
+    "Yarrow", "Zephyr", "Gwynn", "Joss", "Eirian", "Gale", "Bevin", "Deryn",
+    "Lark", "Peregrine",
+    "Abel", "Alden", "Arne", "Bart", "Benet", "Bertram", "Colm", "Conrad",
+    "Dennet", "Duncan", "Edmund", "Emmet", "Erland", "Felix", "Finn", "Garth",
+    "Gideon", "Gil", "Hal", "Hugh", "Hugo", "Ivor", "Jasper", "Lambert",
+    "Leo", "Lewin", "Milo", "Ned", "Niall", "Nils", "Odo", "Olaf",
+    "Oren", "Otto", "Piers", "Ralf", "Rolf", "Rufus", "Sim", "Silas",
+    "Tam", "Tobin", "Tomas", "Ulf", "Walt", "Wat", "Yann", "Anders",
+    "Arlo", "Barnaby", "Basil", "Cuthbert", "Davin", "Edgar", "Egil", "Ferris",
+    "Gareth", "Gunnar", "Harald", "Jonas", "Lars", "Lucan", "Magnus", "Mathis",
+    "Osmund", "Pascal", "Quentin", "Sander", "Soren", "Urban", "Viktor", "Wendel",
+    "Hamish", "Rob"
   ],
   "first-name-any": [
-    "Neval", "Quill", "Selby", "Wren", "Hollis", "Kestrel", "Pell", "Rowan",
-    "Sable", "Yarrow", "Zephyr", "Gwynn", "Joss", "Eirian", "Gale", "Winnow",
-    "Bevin", "Deryn", "Lark", "Peregrine", "Thistle"
+    "Quill", "Winnow", "Thistle"
   ],
   "surname": [
-    "Ashdown", "Blackwood", "Thistlewood", "Fenwick", "Marlow", "Hensley",
+    "Ashdown", "Blackwood", "Thistlewood", "Fennimore", "Marlow", "Hensley",
     "Coldwater", "Ravenshaw", "Barrowman", "Grimsby", "Underhill", "Oakhurst",
     "Frostbeck", "Nettleship", "Harrow", "Dunmore", "Wexley", "Pennyworth",
     "Saltmarsh", "Corbin", "Mossgrave", "Redfern", "Winterbourne", "Ashby",
@@ -654,22 +679,33 @@
     "Farrier", "Gravesend", "Whitlock", "Brandywine", "Elderberry", "Foxglove",
     "Hobb", "Kettlewell", "Ninefield", "Oldcastle", "Pyke", "Quill",
     "Rushmoor", "Stoneheart", "Threadgold", "Vane", "Weatherby", "Yewbank",
-    "Ambrose", "Blightley", "Culpepper", "Draye", "Emberly", "Fellhollow"
+    "Ambrose", "Blightley", "Culpepper", "Draye", "Emberly", "Fellhollow",
+    "Ashford", "Barlow", "Benbow", "Birch", "Bramley", "Brook",
+    "Burrows", "Carver", "Chandler", "Clay", "Cobb", "Cooper",
+    "Crane", "Dale", "Dunn", "Fairley", "Fallow", "Fletcher",
+    "Ford", "Fox", "Garner", "Glover", "Goodwin", "Hale",
+    "Hawthorne", "Heath", "Holt", "Lowe", "Marsh", "Mercer",
+    "Moss", "Nash", "Oakes", "Prentice", "Reed", "Rook",
+    "Sawyer", "Shaw", "Sparrow", "Stone", "Tanner", "Thatcher",
+    "Turner", "Vale", "Wade", "Webb", "Wells", "Whitby",
+    "Wilde", "Ashcombe", "Bracken", "Coldridge", "Hartwell", "Hayward",
+    "Kingsley", "Moorcroft", "Northcott", "Redmond", "Rowley", "Stillwater",
+    "Thornbury", "Westbrook", "Whitmore", "Winslow", "Woodruff", "Larkin",
+    "Oxley", "Pemberton", "Ridley", "Underwood", "Wainwright", "Yardley"
   ],
   "honorific": [
-    { "text": "{honorific-f}", "tags": ["f"], "weight": 8 },
-    { "text": "{honorific-m}", "tags": ["m"], "weight": 7 },
-    { "text": "{honorific-any}", "weight": 11 }
+    { "text": "{honorific-f}", "tags": ["f"], "weight": 20 },
+    { "text": "{honorific-m}", "tags": ["m"], "weight": 21 }
   ],
   "honorific-f": [
-    "Goodwife", "Mistress", "Sister", "Mother", "Widow", "Dame", "Aunt", "Granny"
+    "Goodwife", "Mistress", "Sister", "Mother", "Widow", "Dame", "Aunt", "Granny",
+    "Old", "Old Lady", "Young Mistress", "Sergeant", "Captain", "Deaconess",
+    "Warden", "Doc", "Elder", "Reeve", "Bailiff", "Cousin"
   ],
   "honorific-m": [
-    "Goodman", "Master", "Brother", "Father", "Squire", "Sir", "Uncle"
-  ],
-  "honorific-any": [
-    "Old", "Young", "Sergeant", "Captain", "Deacon", "Warden", "Doc", "Elder",
-    "Reeve", "Bailiff", "Cousin"
+    "Goodman", "Master", "Brother", "Father", "Squire", "Sir", "Uncle", "Grandad",
+    "Widower", "Old", "Old Man", "Young Master", "Sergeant", "Captain",
+    "Deacon", "Warden", "Doc", "Elder", "Reeve", "Bailiff", "Cousin"
   ],
   "person-name": [
     { "text": "{first-name} {surname}", "weight": 4 },
@@ -1089,9 +1125,9 @@
     "the {noun#building} of {faction}, abandoned these {ten|twenty|fifty|hundred} years"
   ],
   "pronoun": [
-    { "text": "she/her", "tags": ["she"], "weight": 45, "avoid": "m", "they": "she", "them": "her", "their": "her", "theirs": "hers", "themselves": "herself", "are": "is", "were": "was", "have": "has", "do": "does", "s": "s", "es": "es" },
-    { "text": "he/him", "tags": ["he"], "weight": 45, "avoid": "f", "they": "he", "them": "him", "their": "his", "theirs": "his", "themselves": "himself", "are": "is", "were": "was", "have": "has", "do": "does", "s": "s", "es": "es" },
-    { "text": "they/them", "tags": ["they"], "weight": 10, "avoid": "none", "they": "they", "them": "them", "their": "their", "theirs": "theirs", "themselves": "themselves", "are": "are", "were": "were", "have": "have", "do": "do", "s": "", "es": "" }
+    { "text": "she/her", "tags": ["she"], "weight": 48, "avoid": "m", "they": "she", "them": "her", "their": "her", "theirs": "hers", "themselves": "herself", "are": "is", "were": "was", "have": "has", "do": "does", "s": "s", "es": "es" },
+    { "text": "he/him", "tags": ["he"], "weight": 49, "avoid": "f", "they": "he", "them": "him", "their": "his", "theirs": "his", "themselves": "himself", "are": "is", "were": "was", "have": "has", "do": "does", "s": "s", "es": "es" },
+    { "text": "they/them", "tags": ["they"], "weight": 3, "avoid": "none", "they": "they", "them": "them", "their": "their", "theirs": "theirs", "themselves": "themselves", "are": "are", "were": "were", "have": "have", "do": "do", "s": "", "es": "" }
   ],
   "they": ["{pronoun#they@?p.they}"],
   "them": ["{pronoun#they@?p.them}"],

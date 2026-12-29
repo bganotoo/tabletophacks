@@ -2,7 +2,8 @@
 
 import { createStore } from '../shared/store.js';
 import { BUILTIN_PACKS, parsePack, buildGenerator } from '../shared/packs.js';
-import { renderResult } from '../shared/render.js';
+import { renderResults } from '../shared/render.js';
+import { clampCount } from '../shared/batch.js';
 import { el, clearNode, toast, download, debounce, uid, confirmDialog, promptDialog } from '../shared/ui.js';
 import { usageBytes, storageEntries, usageReport, storageMeterHtml } from '../shared/storage.js';
 import { showStorageNoticeOnce } from '../shared/notices.js';
@@ -33,6 +34,9 @@ const STARTER_SOURCE = `{
   }
 }
 `;
+
+/** How many results a preview shows until the user picks another count. */
+const DEFAULT_PREVIEW_COUNT = 3;
 
 const state = {
   /** custom packs, mirrors th:packs:v1 */ packs: [],
@@ -186,6 +190,8 @@ async function runPreview() {
   const panel = $('preview-panel');
   clearNode(panel);
   const name = $('preview-select').value;
+  const count = clampCount($('preview-count').value);
+  $('preview-count').value = count; // reflect the clamp back into the field
   if (!name) {
     panel.append(el('p', { class: 'placeholder' }, 'This pack defines no tables or templates yet.'));
     return;
@@ -196,8 +202,8 @@ async function runPreview() {
       { id: 'editor', source: $('editor').value },
     ]);
     if (invalid.length > 0) throw new Error(invalid[0].error);
-    const result = generator.run(name, { mode: 'strict' });
-    panel.innerHTML = renderResult(result);
+    const results = Array.from({ length: count }, () => generator.run(name, { mode: 'strict' }));
+    panel.innerHTML = renderResults(results);
   } catch (err) {
     panel.append(el('div', { class: 'error-card' }, String(err.message ?? err)));
   }
@@ -327,6 +333,13 @@ function main() {
   $('delete-btn').addEventListener('click', deletePack);
   $('export-btn').addEventListener('click', exportPack);
   $('preview-btn').addEventListener('click', runPreview);
+  $('preview-count').value = clampCount(store.get('preview-count', DEFAULT_PREVIEW_COUNT));
+  $('preview-count').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') runPreview();
+  });
+  $('preview-count').addEventListener('change', () => {
+    store.set('preview-count', clampCount($('preview-count').value));
+  });
 
   attachAutocomplete($('editor'), () => state.catalog);
   refreshCatalog();

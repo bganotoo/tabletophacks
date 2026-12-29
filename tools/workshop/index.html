@@ -99,6 +99,10 @@
             <div class="preview-bar">
               <select id="preview-select" aria-label="Generator to preview"></select>
               <button class="btn btn-primary" id="preview-btn">Run preview</button>
+              <label class="count-field" title="How many to preview at once">
+                ×<input class="count-input" id="preview-count" type="number"
+                        min="1" max="12" value="3" aria-label="How many to preview" />
+              </label>
               <span class="hint">Previews run your unsaved editor contents on
                 top of the built-in packs.</span>
             </div>

@@ -22,6 +22,13 @@ const KNOWN = [
     detail: arrayCount('pack'),
   },
   {
+    name: 'preview-count',
+    tool: 'Workshop',
+    href: '/tools/workshop/',
+    label: 'How many results to preview',
+    detail: (v) => (typeof v === 'number' ? `${v} at a time` : ''),
+  },
+  {
     name: 'library',
     tool: 'Generator',
     href: '/tools/generator/',

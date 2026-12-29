@@ -54,6 +54,7 @@ test('details count what each tool keeps, singular and plural', () => {
   assert.equal(detail('score', { sheets: [{}] }), '1 score sheet');
   assert.equal(detail('score', { sheets: [{}, {}] }), '2 score sheets');
   assert.equal(detail('timer', { players: [{}, {}, {}] }), '3 players');
+  assert.equal(detail('preview-count', 5), '5 at a time');
   assert.equal(detail('timer-sound', true), 'Sound on');
   assert.equal(detail('timer-sound', false), 'Sound off');
   assert.equal(detail('dice-history', [{}, {}]), '2 recent rolls');
@@ -67,5 +68,10 @@ test('a corrupt or oddly shaped value never throws, it just has no detail', () =
       const [row] = inventory([[`th:${name}:v1`, raw]]);
       assert.equal(row.detail, '', `${name} = ${raw}`);
     }
+  }
+  // A number is preview-count's real shape, so it is the one raw value left out.
+  for (const raw of ['{not json', 'null', '"text"', '{}']) {
+    const [row] = inventory([['th:preview-count:v1', raw]]);
+    assert.equal(row.detail, '', `preview-count = ${raw}`);
   }
 });
