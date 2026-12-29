@@ -80,6 +80,13 @@ const KNOWN = [
     detail: arrayCount('recent roll'),
   },
   {
+    name: 'rail-baron',
+    tool: 'Rail Baron Helper',
+    href: '/games/rail-baron/',
+    label: 'Current game',
+    detail: (v) => (Array.isArray(v?.players) ? plural(v.players.length, 'player') : ''),
+  },
+  {
     name: 'notices',
     tool: null,
     href: null,

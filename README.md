@@ -12,6 +12,7 @@ A static site of browser-based tools for tabletop gaming, live at **tabletophack
 - **[Initiative Tracker](tools/initiative/)** — turn order, rounds, and conditions whose durations tick down on their own.
 - **[Game Timer](tools/timer/)** — a chess-clock turn timer for board games and RPGs.
 - **[Score Tracker](tools/score/)** — a multi-player score sheet that totals as you go.
+- **[Rail Baron Helper](games/rail-baron/)** — rolls destinations and looks up trip payoffs for the board game Rail Baron.
 - **[Syntax Reference](tools/reference/)** — every piece of template syntax, each with a live example you can reroll.
 
 ## Running locally

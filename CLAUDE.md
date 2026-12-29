@@ -36,9 +36,11 @@ Three layers, each building on the one before:
 
 3. **`tools/` — the web tools** (Generator at `tools/generator/`, Workshop at `tools/workshop/`). Testable logic lives in `tools/shared/` as pure/injectable modules (`store.js` versioned localStorage wrapper, `packs.js` pack catalog + assembly, `render.js` result→HTML). Each tool's `app.js` is deliberately thin, untested DOM wiring — put any logic worth testing in a shared module instead. `tools/shared/packs.js` also holds `BUILTIN_PACKS`, the manifest that makes a data pack visible in the tools; new built-in packs must be added there.
 
+**`games/` holds helpers for one specific board game each** (Rail Baron at `games/rail-baron/`). A helper is self-contained: its tables, pure tested logic, and page styles sit beside its `app.js`, while `ui.js`, `store.js`, `tools.css`, and `gen/rng.js` are shared. `games/rail-baron/data.js` was checked against a scan of the printed charts; values that look wrong are usually printed that way (see `docs/superpowers/specs/2026-12-29-rail-baron-design.md`).
+
 The landing page (`index.html`) links to the tools; card badges are "Live" (anchor) or "Coming Soon" (div). Its screenshots (`assets/shot-*.webp`) are hand-captured from the real tools — retake them after a visible UI change.
 
-Two site pages sit outside `tools/`: `your-data/` (what is saved, per tool, plus whole-site backup and restore — the one home for those) and `privacy/` (static prose; keep it true when anything new talks to a third party). Every page, `404.html` included, ends with the same `<footer class="site-footer">` linking Home, Your data, and Privacy; `seo.test.js` enforces it. Only pages under `tools/` carry `SoftwareApplication` JSON-LD.
+Two site pages sit outside `tools/`: `your-data/` (what is saved, per tool, plus whole-site backup and restore — the one home for those) and `privacy/` (static prose; keep it true when anything new talks to a third party). Every page, `404.html` included, ends with the same `<footer class="site-footer">` linking Home, Your data, and Privacy; `seo.test.js` enforces it. Only pages under `tools/` and `games/` carry `SoftwareApplication` JSON-LD.
 
 ## Invariants
 
@@ -50,7 +52,7 @@ Two site pages sit outside `tools/`: `your-data/` (what is saved, per tool, plus
 - Pack load order matters: later loads win, which is how custom packs override built-in tables. `buildGenerator` and `listGenerators` must stay consistent on this.
 - `a` and `an` are reserved names (smart article), rejected by the Registry.
 - `$pack` is the one reserved top-level key a pack may carry: metadata (`title`, `version`, `author`, `license`, `support`, `url`) that `Registry.load` skips and `tools/shared/packmeta.js` validates. Stored packs gain no fields for it — metadata is always re-read from `source`. Imports go through `planImport` (`tools/shared/packimport.js`) in both the Generator and the Workshop, so a titled pack updates in place instead of duplicating.
-- Every page carries the same SEO head block (description, canonical, Open Graph, Twitter card, icons, manifest) plus `SoftwareApplication` JSON-LD on tool pages. `seo.test.js` auto-discovers every `index.html` and enforces it, so **a new tool page also needs a `sitemap.xml` entry** or the suite fails. Canonical origin is `https://tabletophacks.com`, directory URLs with trailing slashes.
+- Every page carries the same SEO head block (description, canonical, Open Graph, Twitter card, icons, manifest) plus `SoftwareApplication` JSON-LD on tool and game pages. `seo.test.js` auto-discovers every `index.html` and enforces it, so **a new tool page also needs a `sitemap.xml` entry** or the suite fails. Canonical origin is `https://tabletophacks.com`, directory URLs with trailing slashes.
 - Site icons (`favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `og-image.png`) are committed binaries generated from `assets/*.svg` by `assets/build-icons.sh`. That script is authoring-time only — never a build step, never run by the site or the tests.
 
 ## Design docs

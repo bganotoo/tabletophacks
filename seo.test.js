@@ -221,8 +221,8 @@ for (const page of PAGES) {
     });
 
     // The landing page and the site pages (Privacy, Your data) are not
-    // applications; only the tools claim to be SoftwareApplications.
-    if (page.startsWith('tools/')) {
+    // applications; only the tools and game helpers claim to be SoftwareApplications.
+    if (/^(tools|games)\//.test(page)) {
       test('describes itself as a free SoftwareApplication', () => {
         const app = jsonLd(html, page).find((b) => b['@type'] === 'SoftwareApplication');
         assert.ok(app, 'missing SoftwareApplication JSON-LD');

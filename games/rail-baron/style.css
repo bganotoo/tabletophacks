@@ -1,0 +1,144 @@
+/* Rail Baron Helper. Extends tools/shared/tools.css. */
+
+.rb-panel { max-width: 1100px; margin: 0 auto; }
+
+.rb-players {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.rb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rb-card .rb-name {
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  margin-left: -0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+}
+.rb-card .rb-name:hover { border-color: var(--border); }
+.rb-card .rb-name:focus { background: var(--background); border-color: var(--accent); }
+
+.rb-add-name { flex: 1; min-width: 8rem; max-width: 18rem; }
+
+/* ── Trip ───────────────────────────────────── */
+.rb-trip { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; align-items: center; }
+.rb-stop { display: flex; flex-direction: column; min-width: 0; }
+.rb-stop-label, .rb-region, .rb-roll-label { color: var(--text-muted); font-size: 0.75rem; }
+.rb-region { min-height: 1.6em; }
+.rb-city { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.rb-city-empty, .rb-arrow { color: var(--text-muted); }
+
+.rb-note { font-size: 0.9rem; color: var(--accent-light); }
+
+.rb-paid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; }
+.rb-paid strong { font-size: 2rem; line-height: 1.1; color: var(--ok); font-variant-numeric: tabular-nums; }
+.rb-paid span { color: var(--text-muted); font-size: 0.85rem; }
+
+.rb-paid .rb-paid-other { flex-basis: 100%; }
+
+/* ── Payoff charts ──────────────────────────── */
+.rb-charts { margin: 1.5rem 0; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.rb-charts h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+.rb-toggle { display: flex; gap: 0.6rem; max-width: 30rem; margin-bottom: 1.25rem; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); cursor: pointer; }
+.rb-toggle strong { display: block; font-size: 0.9rem; color: var(--text-primary); }
+.rb-toggle input { flex: none; margin-top: 0.2rem; accent-color: var(--accent); }
+.rb-chart-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 30rem; }
+.rb-chart-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.rb-chart-option strong { display: block; font-size: 0.9rem; color: var(--text-primary); }
+.rb-chart-option input { flex: none; accent-color: var(--accent); }
+.rb-chart-option:has(:checked) { border-color: var(--accent); }
+.rb-chart-option:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rb-charts summary { cursor: pointer; padding: 0.75rem 0; font-size: 0.875rem; color: var(--text-muted); }
+
+#chart-diffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; align-items: start; margin-top: 1rem; }
+.rb-diffs { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.rb-diffs caption { text-align: left; font-weight: 700; font-size: 0.9rem; padding-bottom: 0.25rem; }
+.rb-diffs th, .rb-diffs td { padding: 0.35rem 0 0.35rem 0.5rem; text-align: right; border-bottom: 1px solid var(--border); }
+.rb-diffs th:first-child { padding-left: 0; text-align: left; font-weight: 500; }
+.rb-diffs thead th { color: var(--text-muted); font-weight: 500; }
+.rb-up { color: var(--ok); }
+.rb-down { color: var(--danger); }
+
+/* ── Dice ───────────────────────────────────── */
+.rb-rolls { display: grid; gap: 0.5rem; }
+.rb-roll { display: grid; grid-template-columns: 3rem auto 1fr; gap: 0.6rem; align-items: center; }
+.rb-roll-result { font-size: 0.875rem; line-height: 1.3; }
+.rb-roll-sum { display: block; color: var(--text-muted); font-size: 0.75rem; }
+.rb-dice { display: flex; gap: 0.35rem; }
+
+.rb-die {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.3rem;
+  border-radius: 0.45rem;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+.rb-die-blue { background: #2563eb; margin-right: 0.25rem; }
+.rb-die-white { background: #f5f5f0; }
+.rb-pip { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #16162a; }
+.rb-die-blue .rb-pip { background: #fff; }
+
+/* ── Actions ────────────────────────────────── */
+.rb-card > .rb-main { width: 100%; min-height: 44px; font-size: 1rem; }
+.rb-pick { display: grid; gap: 0.5rem; }
+.rb-regions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.rb-regions .btn { min-height: 44px; padding-inline: 0.4rem; border-color: var(--accent); background: var(--background); }
+
+.rb-edit { font-size: 0.85rem; color: var(--text-muted); }
+.rb-edit summary { cursor: pointer; padding: 0.25rem 0; }
+.rb-field { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
+.rb-field select { min-width: 0; width: 100%; }
+
+/* Announced to screen readers only; the card shows the same thing. */
+.rb-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (pointer: coarse) {
+  .rb-edit summary { padding: 0.6rem 0; }
+}
+
+/* ── Rolling ────────────────────────────────── */
+/* The result is on the page at once; only its look waits for the dice. */
+@media (prefers-reduced-motion: no-preference) {
+  .rb-fresh .rb-die { animation: rb-tumble 0.45s ease-out backwards; }
+  .rb-fresh .rb-roll-result, .rb-reveal { animation: rb-appear 0.2s 0.4s backwards; }
+  .rb-fresh.rb-late .rb-die { animation-delay: 0.4s; }
+  .rb-fresh.rb-late .rb-roll-result, .rb-reveal.rb-late { animation-delay: 0.8s; }
+}
+
+@keyframes rb-tumble {
+  from { transform: translateY(-0.8rem) rotate(-280deg) scale(0.6); opacity: 0; }
+}
+@keyframes rb-appear {
+  from { opacity: 0; }
+}
