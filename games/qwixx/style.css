@@ -1,0 +1,162 @@
+/* Qwixx Helper. Extends tools/shared/tools.css. */
+
+.qx-panel { max-width: 1400px; margin: 0 auto; }
+
+/* ── Boards ─────────────────────────────────── */
+.qx-boards { display: grid; gap: 1.25rem; justify-content: center; grid-template-columns: minmax(0, 44rem); }
+.qx-board { display: grid; gap: 0.5rem; min-width: 0; align-content: start; }
+
+.qx-board-head { display: flex; align-items: center; gap: 0.6rem; }
+.qx-board-head .qx-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.2rem 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+}
+.qx-board-head .qx-name:hover { border-color: var(--border); }
+.qx-board-head .qx-name:focus { background: var(--background); border-color: var(--accent); }
+
+.qx-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.4rem;
+  border-radius: 10px;
+}
+.qx-red    { --row: #c62828; }
+.qx-yellow { --row: #d9a406; }
+.qx-green  { --row: #2e8b3d; }
+.qx-blue   { --row: #2f5fd0; }
+.qx-row { background: var(--row); }
+.qx-row-locked { background: color-mix(in srgb, var(--row) 45%, var(--background)); }
+
+.qx-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 3rem;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #16162a;
+  background: #f5f5f0;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  /* Quick taps on neighbouring numbers must not zoom the page. */
+  touch-action: manipulation;
+}
+.qx-cell:disabled { cursor: default; }
+.qx-cell:focus-visible { outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 5px #16162a; z-index: 1; }
+
+/* Passed over or closed: still readable, clearly out of play. */
+.qx-skipped, .qx-locked { color: rgba(255, 255, 255, 0.55); background: rgba(13, 13, 26, 0.5); }
+/* The last number, until there are five marks. */
+.qx-too-few { color: #fff; background: rgba(13, 13, 26, 0.45); outline: 2px dashed rgba(255, 255, 255, 0.6); outline-offset: -3px; }
+
+/* The cross goes behind the number, so both can be read. */
+.qx-marked { color: #fff; background: #16162a; isolation: isolate; }
+.qx-marked::after {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  background:
+    linear-gradient(45deg, transparent 46%, #b87708 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #b87708 46% 54%, transparent 54%);
+}
+
+.qx-lock { color: #fff; background: rgba(13, 13, 26, 0.3); border-radius: 999px; }
+.qx-shut { color: #16162a; background: #f5f5f0; }
+.qx-lock.qx-marked { background: #16162a; }
+.qx-padlock { display: grid; width: 1.4rem; height: 1.4rem; }
+
+/* ── Penalties and score ────────────────────── */
+.qx-penalties { display: flex; justify-content: flex-end; align-items: center; gap: 0.4rem; }
+.qx-penalty-label { margin-right: 0.3rem; font-size: 0.875rem; line-height: 1.25; text-align: right; }
+.qx-penalty-label small { display: block; color: var(--text-muted); font-size: 0.75rem; }
+.qx-penalty { width: 3rem; height: 2.75rem; background: var(--card); border: 2px solid var(--text-muted); }
+.qx-penalty.qx-marked { background: #16162a; border-color: var(--accent-light); }
+
+.qx-score { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; text-align: center; }
+.qx-part { padding: 0.3rem 0.1rem; background: var(--card); border-radius: 7px; border-top: 4px solid var(--row, var(--border)); }
+.qx-part-red    { --row: #c62828; }
+.qx-part-yellow { --row: #d9a406; }
+.qx-part-green  { --row: #2e8b3d; }
+.qx-part-blue   { --row: #2f5fd0; }
+.qx-part-total  { --row: var(--accent); }
+.qx-part dt { color: var(--text-muted); font-size: 0.7rem; }
+.qx-part dd { font-size: 1.1rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.qx-part-total dd { color: var(--accent-light); }
+
+/* ── Several boards ─────────────────────────── */
+.qx-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.qx-tabs:empty, .qx-result:empty { display: none; }
+.qx-tab { display: flex; flex: 1 1 0; justify-content: space-between; gap: 0.5rem; min-width: 6rem; padding-inline: 0.7rem; }
+.qx-tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qx-tab-score { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.qx-tab[aria-pressed='true'] { border-color: var(--accent); background: var(--card-hover); }
+
+@media (max-width: 1099px) {
+  .qx-many .qx-board:not(.qx-active) { display: none; }
+}
+@media (min-width: 1100px) {
+  .qx-tabs { display: none; }
+  .qx-many { grid-template-columns: repeat(2, minmax(0, 44rem)); gap: 2rem 1.5rem; }
+}
+
+/* ── Result ─────────────────────────────────── */
+.qx-result {
+  max-width: 44rem;
+  margin: 1rem auto 0;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+}
+.qx-result:focus { outline: none; }
+.qx-over { color: var(--text-muted); font-size: 0.875rem; }
+.qx-result h2 { font-size: 1.5rem; line-height: 1.3; overflow-wrap: anywhere; }
+.qx-result .btn { margin-top: 0.75rem; }
+.qx-standings { list-style: none; margin-top: 0.5rem; }
+.qx-standings li { display: flex; gap: 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.qx-place { width: 1.2rem; color: var(--text-muted); }
+.qx-who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* ── Below the board ────────────────────────── */
+.qx-panel > .run-bar, .qx-help, .qx-panel > .gen-subtitle { max-width: 44rem; margin-inline: auto; }
+.qx-help { margin-bottom: 1rem; font-size: 0.875rem; }
+.qx-help summary { cursor: pointer; padding: 0.6rem 0; color: var(--text-muted); }
+.qx-help ul { display: grid; gap: 0.4rem; padding-left: 1.2rem; }
+.qx-points { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.qx-points caption { text-align: left; font-weight: 700; padding-bottom: 0.25rem; }
+.qx-points th { text-align: left; color: var(--text-muted); font-weight: 500; }
+.qx-points td { text-align: center; }
+.qx-points th, .qx-points td { padding: 0.3rem 0; border-top: 1px solid var(--border); }
+
+/* Announced to screen readers only; the sheet shows the same thing. */
+.qx-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ── Phones ─────────────────────────────────── */
+/* Twelve across is too small to tap, so each row folds in two. */
+@media (max-width: 560px) {
+  .qx-panel { padding: 0.6rem; }
+  .qx-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .qx-cell { height: 2.75rem; }
+  .qx-panel > .run-bar { display: grid; grid-template-columns: 1fr 1fr; }
+}
+/* A phone on its side: the whole sheet fits the short screen. */
+@media (max-height: 480px) and (min-width: 561px) {
+  .qx-panel { padding-block: 0.6rem; }
+  .qx-board { gap: 0.3rem; }
+  .qx-row { padding: 0.25rem; }
+  .qx-cell { height: 2.5rem; }
+}

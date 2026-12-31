@@ -123,6 +123,13 @@ const KNOWN = [
     detail: (v) => (Array.isArray(v?.sets) ? plural(v.sets.length, 'set') : ''),
   },
   {
+    name: 'qwixx',
+    tool: 'Qwixx Helper',
+    href: '/games/qwixx/',
+    label: 'Current game',
+    detail: (v) => (Array.isArray(v?.boards) ? plural(v.boards.length, 'board') : ''),
+  },
+  {
     name: 'notices',
     tool: null,
     href: null,

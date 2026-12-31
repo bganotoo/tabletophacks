@@ -13,6 +13,7 @@ A static site of browser-based tools for tabletop gaming, live at **tabletophack
 - **[Game Tracker](tools/game/)** — turn order, a turn clock, and scores for any board game, by round, turn, and category, with saved groups and game presets.
 - **[Rail Baron Helper](games/rail-baron/)** — rolls destinations and looks up trip payoffs for the board game Rail Baron.
 - **[Smash Up Helper](games/smashup/)** — suggests balanced faction pairings for the card game Smash Up, with a strategy for each.
+- **[Qwixx Helper](games/qwixx/)** — score sheets for the dice game Qwixx, for one player or a whole table, with locked rows and scoring worked out for you.
 - **[Syntax Reference](tools/reference/)** — every piece of template syntax, each with a live example you can reroll.
 
 ## Running locally

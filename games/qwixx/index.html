@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Qwixx Helper — Tabletop Hacks</title>
+
+    <meta content="Free Qwixx score sheets for your phone: tap to mark numbers, lock rows, and get your score added up as you play. One player or a whole table, no account." name="description" />
+    <link href="https://tabletophacks.com/games/qwixx/" rel="canonical" />
+
+    <meta content="website" property="og:type" />
+    <meta content="Tabletop Hacks" property="og:site_name" />
+    <meta content="Qwixx Helper — Tabletop Hacks" property="og:title" />
+    <meta content="Free Qwixx score sheets for your phone: tap to mark numbers, lock rows, and get your score added up as you play. One player or a whole table, no account." property="og:description" />
+    <meta content="https://tabletophacks.com/games/qwixx/" property="og:url" />
+    <meta content="https://tabletophacks.com/og-image.png" property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content="The Tabletop Hacks d20 mark beside the words &quot;Tools for the table. No app required.&quot;" property="og:image:alt" />
+    <meta content="summary_large_image" name="twitter:card" />
+
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="/site.webmanifest" rel="manifest" />
+    <meta content="#0d0d1a" name="theme-color" />
+
+    <link href="../../tools/shared/tools.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="app.js" type="module"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Tabletop Hacks Qwixx Helper",
+        "url": "https://tabletophacks.com/games/qwixx/",
+        "description": "Free Qwixx score sheets for your phone: tap to mark numbers, lock rows, and get your score added up as you play. One player or a whole table, no account.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="tool-header">
+      <a class="home-link" href="../../">Tabletop <span class="accent">Hacks</span></a>
+      <h1>Qwixx Helper</h1>
+      <nav class="tool-nav">
+        <a href="../../tools/dice/">Dice →</a>
+        <a href="../../tools/game/">Game Tracker →</a>
+      </nav>
+    </header>
+    <main class="main-panel qx-panel">
+      <div class="qx-tabs" id="tabs" role="group" aria-label="Show board"></div>
+      <div class="qx-boards" id="boards"></div>
+      <section class="qx-result" id="result" aria-labelledby="result-heading" tabindex="-1"></section>
+
+      <div class="run-bar">
+        <button class="btn" id="undo-btn" type="button" disabled>Undo</button>
+        <button class="btn" id="end-btn" type="button">End game</button>
+        <button class="btn btn-danger" id="new-btn" type="button">New game</button>
+        <button class="btn" id="add-btn" type="button">Add board</button>
+      </div>
+      <p class="qx-status" id="status" role="status"></p>
+
+      <details class="qx-help">
+        <summary>How the sheet works</summary>
+        <ul>
+          <li>Tap a number to mark it. Numbers to its left are then out of play.
+            Tap your latest mark in a row again to take it back.</li>
+          <li>The last number in a row needs five marks before it. Marking it
+            locks the row and marks the lock, which counts as one more mark.</li>
+          <li>When a player with their own sheet locks a row, tap that row's lock
+            to close it on yours. If you have five marks, the last number stays
+            open in case you can mark it on the same roll.</li>
+          <li>The game ends when two rows are locked or someone takes a fourth
+            penalty. If that penalty is on another sheet, tap End game.</li>
+          <li>Playing on one device? Add a board for each player. A row locked on
+            one board closes on all of them.</li>
+        </ul>
+        <table class="qx-points">
+          <caption>Points for the marks in a row</caption>
+          <tbody id="points"></tbody>
+        </table>
+      </details>
+
+      <p class="gen-subtitle">An unofficial helper; you still need the dice game.</p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/your-data/">Your data</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <p>tabletophacks.com</p>
+    </footer>
+  </body>
+</html>
