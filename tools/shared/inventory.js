@@ -130,6 +130,13 @@ const KNOWN = [
     detail: (v) => (Array.isArray(v?.boards) ? plural(v.boards.length, 'board') : ''),
   },
   {
+    name: '20-express',
+    tool: '20 Express Helper',
+    href: '/games/20-express/',
+    label: 'Current game',
+    detail: (v) => (Array.isArray(v?.boards) ? plural(v.boards.length, 'train') : ''),
+  },
+  {
     name: 'notices',
     tool: null,
     href: null,

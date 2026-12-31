@@ -14,6 +14,7 @@ A static site of browser-based tools for tabletop gaming, live at **tabletophack
 - **[Rail Baron Helper](games/rail-baron/)** — rolls destinations and looks up trip payoffs for the board game Rail Baron.
 - **[Smash Up Helper](games/smashup/)** — suggests balanced faction pairings for the card game Smash Up, with a strategy for each.
 - **[Qwixx Helper](games/qwixx/)** — score sheets for the dice game Qwixx, for one player or a whole table, with locked rows and scoring worked out for you.
+- **[20 Express Helper](games/20-express/)** — score sheets for the number game 20 Express (also called Streams), for one player or a whole table, with every series marked and scored for you.
 - **[Syntax Reference](tools/reference/)** — every piece of template syntax, each with a live example you can reroll.
 
 ## Running locally

@@ -1,0 +1,191 @@
+/* 20 Express Helper. Extends tools/shared/tools.css. */
+
+.tx-panel { max-width: 47rem; margin: 0 auto; }
+
+/* ── Current tile ───────────────────────────── */
+.tx-prompt { display: flex; align-items: center; gap: 0.8rem; min-height: 0; }
+.tx-current {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #16162a;
+  background: #f5f5f0;
+  border-radius: 9px;
+}
+.tx-none { background: transparent; border: 2px dashed var(--border); }
+.tx-placed { opacity: 0.45; }
+.tx-prompt-text { min-width: 0; line-height: 1.3; }
+.tx-turn { color: var(--text-muted); font-size: 0.875rem; }
+/* Two lines at most, so a list of names cannot push the grid around. */
+.tx-ask { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.tx-star { display: grid; width: 1.15em; height: 1.15em; }
+
+/* ── The train ──────────────────────────────── */
+.tx-board-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.25rem; }
+.tx-board-head .tx-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.2rem 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+}
+.tx-board-head .tx-name:hover { border-color: var(--border); }
+.tx-board-head .tx-name:focus { background: var(--background); border-color: var(--accent); }
+.tx-summary {
+  grid-area: 7 / 2 / 8 / 11;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.tx-summary strong { font-size: 1.35rem; line-height: 1.2; color: var(--accent-light); }
+.tx-sum { color: var(--text-muted); }
+.tx-loco { grid-area: 7 / 1; place-self: center; width: 3.6rem; height: 2.25rem; color: #d8483a; }
+
+/* Laid out like the printed pad: up the left, across the top, down the right.
+   Slots touch, so a series' band runs unbroken from car to car. */
+.tx-train {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(7, 4rem);
+}
+.tx-middle { grid-area: 2 / 2 / 7 / 10; display: grid; grid-template-rows: 1fr auto; padding: 0.5rem 0.9rem; }
+
+.tx-slot { position: relative; min-width: 0; padding: 5px; }
+/* The coupling to the next car. */
+.tx-slot::after { position: absolute; background: #6a6a90; }
+.tx-to-top::after    { content: ''; top: -5px; left: calc(50% - 2px); width: 4px; height: 10px; }
+.tx-to-bottom::after { content: ''; bottom: -5px; left: calc(50% - 2px); width: 4px; height: 10px; }
+.tx-to-right::after  { content: ''; right: -5px; top: calc(50% - 2px); width: 10px; height: 4px; }
+/* The band around a series, closed off where it starts and ends. */
+.tx-slot::before { z-index: 1; position: absolute; inset: 0; background: var(--band); }
+.tx-tint-0 { --band: #f59e0b; }
+.tx-tint-1 { --band: #4aa8ec; }
+.tx-tint-0::before, .tx-tint-1::before { content: ''; }
+.tx-first-bottom::before, .tx-last-bottom::before { bottom: 2px; border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
+.tx-first-top::before, .tx-last-top::before { top: 2px; border-top-left-radius: 11px; border-top-right-radius: 11px; }
+.tx-first-left::before { left: 2px; border-top-left-radius: 11px; border-bottom-left-radius: 11px; }
+.tx-last-right::before { right: 2px; border-top-right-radius: 11px; border-bottom-right-radius: 11px; }
+/* The two cars at the top corners, where a band turns. */
+.tx-slot:nth-child(6)::before { inset: 0; border-top-left-radius: 11px; border-bottom-right-radius: 0; }
+.tx-slot:nth-child(15)::before { inset: 0; border-top-right-radius: 11px; border-bottom-left-radius: 0; }
+.tx-pts {
+  z-index: 3;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #16162a;
+  background: var(--band);
+  border-radius: 6px 6px 0 0;
+  pointer-events: none;
+}
+
+.tx-car {
+  z-index: 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #16162a;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  /* Quick taps on neighbouring cars must not zoom the page. */
+  touch-action: manipulation;
+}
+.tx-car:disabled { cursor: default; }
+.tx-car:focus-visible, .tx-tile:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 1px; z-index: 4; }
+.tx-open { border-color: #8888aa; }
+.tx-open:hover { border-color: var(--accent); background: var(--card-hover); }
+.tx-filled { background: #f5f5f0; border-color: #f5f5f0; }
+/* The tile that can still be moved. */
+.tx-filled.tx-latest { box-shadow: inset 0 0 0 3px #b87708; }
+
+/* ── Several players ────────────────────────── */
+.tx-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.tx-tabs:empty, .tx-result:empty { display: none; }
+.tx-tab { display: flex; flex: 1 1 0; justify-content: space-between; gap: 0.5rem; min-width: 6rem; padding-inline: 0.7rem; }
+.tx-tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-tab-score { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.tx-tab[aria-pressed='true'] { border-color: var(--accent); background: var(--card-hover); }
+.tx-due .tx-tab-name::before { content: '● '; color: var(--accent); }
+
+/* ── Tiles in the bag ───────────────────────── */
+.tx-bag { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.3rem; }
+.tx-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tx-tile:hover:enabled { border-color: var(--accent); background: var(--card-hover); }
+.tx-tile:disabled { cursor: default; color: var(--text-muted); }
+.tx-tile.tx-gone { background: transparent; border-style: dashed; color: #5c5c7c; text-decoration: line-through; }
+.tx-tile.tx-latest { border: 2px solid var(--accent); color: var(--text-primary); text-decoration: none; }
+.tx-copies { position: absolute; top: 0; right: 4px; font-size: 0.65rem; font-weight: 500; color: var(--text-muted); }
+
+/* ── Result ─────────────────────────────────── */
+.tx-result { margin-top: 1rem; padding: 1rem; background: var(--card); border: 1px solid var(--accent); border-radius: 12px; }
+.tx-result h2 { font-size: 1.5rem; line-height: 1.3; overflow-wrap: anywhere; }
+.tx-standings { list-style: none; margin-top: 0.5rem; }
+.tx-standings li { display: flex; gap: 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.tx-place { width: 1.2rem; color: var(--text-muted); }
+.tx-who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* For screen readers only; the page shows the same thing. */
+.tx-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ── Phones ─────────────────────────────────── */
+@media (max-width: 560px) {
+  .tx-panel { padding: 0.6rem; }
+  .tx-train { grid-template-rows: repeat(7, 3.35rem); margin-inline: -0.2rem; }
+  .tx-slot { padding: 3px; }
+  .tx-car { font-size: 1.1rem; border-radius: 6px; }
+  .tx-pts { padding-inline: 0.2rem; font-size: 0.7rem; }
+  .tx-middle { padding: 0.25rem 0.4rem; }
+  .tx-current { width: 3.25rem; height: 3.25rem; font-size: 1.75rem; }
+  .tx-ask { font-size: 0.95rem; }
+  .tx-bag { gap: 0.2rem; }
+  .tx-tile { height: 2.6rem; font-size: 0.95rem; }
+  .tx-copies { right: 2px; font-size: 0.6rem; }
+  .tx-loco { width: 2.25rem; height: 1.4rem; }
+  .tx-panel > .run-bar { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tx-panel > .run-bar .btn { padding-inline: 0.3rem; }
+}
+@media (max-width: 359px) {
+  .tx-car { font-size: 0.95rem; }
+}
