@@ -159,6 +159,8 @@ fails silently.
   three go through one new shared module, `tools/shared/backup.js`, whose
   envelope carries the kind — so a score export opened in Initiative is
   refused by name instead of written in as a broken encounter.
+  *(2026-12-31 — Score and Timer became the Game Tracker, which has no
+  export/import of its own; Your data backs it up.)*
 - [x] **"Back up everything" button** — one JSON file across all `th:*` keys,
   next to the storage indicator in the Workshop. A restore says what it will
   replace, add, and leave alone before doing it.
@@ -180,9 +182,9 @@ Left open deliberately:
   `/your-data/` lists every saved item by tool with its size, and holds
   backup and restore. Restore now confirms inline instead of with
   `confirm()`. The Workshop keeps its meter and links here.)*
-- [ ] **Merging imported score sheets by id** instead of replacing the book.
-  Replace is what "restore my lost sheet" means; merge is a real feature if
-  anyone asks to move one sheet between devices.
+- [ ] **Built-in Game Tracker presets for popular games.** The slot is ready:
+  `BUILTIN_PRESETS` in `tools/shared/gamepresets.js` ([design
+  spec](docs/superpowers/specs/2026-12-31-game-tracker-design.md)).
 
 ### Landing page & conversion
 

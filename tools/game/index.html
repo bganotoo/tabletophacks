@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Game Tracker — Tabletop Hacks</title>
+
+    <meta content="Track turn order, turn timers, and scores for any board game in one place. Save your groups and game setups. Free, no account, and it all stays on your device." name="description" />
+    <link href="https://tabletophacks.com/tools/game/" rel="canonical" />
+
+    <meta content="website" property="og:type" />
+    <meta content="Tabletop Hacks" property="og:site_name" />
+    <meta content="Game Tracker — Tabletop Hacks" property="og:title" />
+    <meta content="Track turn order, turn timers, and scores for any board game in one place. Save your groups and game setups. Free, no account, and it all stays on your device." property="og:description" />
+    <meta content="https://tabletophacks.com/tools/game/" property="og:url" />
+    <meta content="https://tabletophacks.com/og-image.png" property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content="The Tabletop Hacks d20 mark beside the words &quot;Tools for the table. No app required.&quot;" property="og:image:alt" />
+    <meta content="summary_large_image" name="twitter:card" />
+
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="/site.webmanifest" rel="manifest" />
+    <meta content="#0d0d1a" name="theme-color" />
+
+    <link href="../shared/tools.css" rel="stylesheet" />
+    <script defer src="app.js" type="module"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Tabletop Hacks Game Tracker",
+        "url": "https://tabletophacks.com/tools/game/",
+        "description": "Track turn order, turn timers, and scores for any board game in one place. Save your groups and game setups. Free, no account, and it all stays on your device.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="tool-header">
+      <a class="home-link" href="../../">Tabletop <span class="accent">Hacks</span></a>
+      <h1>Game Tracker</h1>
+      <nav class="tool-nav">
+        <a href="../generator/">Generator →</a>
+        <a href="../dice/">Dice →</a>
+        <a href="../initiative/">Initiative →</a>
+        <a href="../workshop/">Workshop →</a>
+      </nav>
+    </header>
+    <main class="main-panel game-panel">
+      <div id="play" hidden>
+        <div class="gt-bar run-bar">
+          <select id="game-select" aria-label="Choose game"></select>
+          <button class="btn" id="new-game">New game</button>
+          <button class="btn btn-small" id="edit-setup">Edit setup</button>
+          <button class="btn btn-small btn-danger gt-delete" id="delete-game">Delete game</button>
+        </div>
+
+        <form class="gt-turn" id="turn-form">
+          <section class="gt-panel" id="turn-panel" aria-label="Current turn">
+            <div class="gt-where"><span id="round"></span><span id="turn"></span></div>
+            <div class="gt-active-name" id="active-name" aria-live="polite"></div>
+            <div class="gt-readout" id="readout">0:00</div>
+            <div class="gt-readout-label" id="readout-label">elapsed</div>
+            <div class="gt-entries" id="turn-scores"></div>
+          </section>
+          <div class="gt-transport">
+            <button class="btn btn-primary gt-end" id="end-turn" type="submit">End turn ›</button>
+            <button class="btn" id="toggle" type="button">Start clock</button>
+            <button class="btn btn-small" id="reset-clock" type="button">Reset clock</button>
+            <button class="btn btn-small" id="back" type="button">‹ Back</button>
+            <button class="btn btn-small" id="end-round" type="button">Next round</button>
+          </div>
+        </form>
+
+        <div class="gt-grid" id="grid" tabindex="0" role="region" aria-label="Scores"></div>
+
+        <div class="gt-foot run-bar">
+          <form class="gt-add" id="add-form">
+            <input id="add-name" type="text" placeholder="Player or team name"
+                   aria-label="Player or team name" autocomplete="off" spellcheck="false" />
+            <button class="btn" type="submit">Add player</button>
+          </form>
+          <label class="gt-sound">
+            <input type="checkbox" id="sound" checked />
+            <span>Beep when time runs out</span>
+          </label>
+        </div>
+      </div>
+      <noscript><p class="placeholder">The Game Tracker needs JavaScript.</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/your-data/">Your data</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <p>tabletophacks.com</p>
+    </footer>
+  </body>
+</html>

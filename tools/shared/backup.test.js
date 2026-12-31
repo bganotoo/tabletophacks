@@ -12,15 +12,11 @@ import {
   backupFilename,
 } from './backup.js';
 import { createEncounter } from './encounter.js';
-import { createBook } from './scoresheet.js';
-import { createGame } from './timer.js';
 
 const NOW = new Date('2026-10-10T18:30:00.000Z');
 
 const SAMPLES = {
   encounter: createEncounter(),
-  score: createBook(),
-  timer: createGame(),
 };
 
 test('every kind in the registry has a key, label, article, tool, and guard', () => {
@@ -34,7 +30,7 @@ test('every kind in the registry has a key, label, article, tool, and guard', ()
 });
 
 test('the registry covers every tool with exportable state', () => {
-  assert.deepEqual(Object.keys(SNAPSHOT_KINDS).sort(), ['encounter', 'score', 'timer']);
+  assert.deepEqual(Object.keys(SNAPSHOT_KINDS).sort(), ['encounter']);
 });
 
 test('buildSnapshot wraps data in a versioned envelope', () => {
@@ -79,24 +75,6 @@ test('parseSnapshot rejects an unrecognised kind and names it', () => {
   assert.equal(result.ok, false);
   assert.match(result.error, /unrecognised kind/);
   assert.match(result.error, /spaceships/);
-});
-
-test('parseSnapshot sends a mismatched export to the tool that owns it', () => {
-  const source = JSON.stringify(buildSnapshot('score', SAMPLES.score, NOW));
-  const result = parseSnapshot(source, 'encounter');
-  assert.equal(result.ok, false);
-  assert.match(result.error, /score sheets/);
-  assert.match(result.error, /Score Tracker/);
-});
-
-test('the mismatch message reads with the right article for every kind', () => {
-  for (const [kind, entry] of Object.entries(SNAPSHOT_KINDS)) {
-    const other = kind === 'encounter' ? 'score' : 'encounter';
-    const source = JSON.stringify(buildSnapshot(kind, SAMPLES[kind], NOW));
-    const result = parseSnapshot(source, other);
-    assert.equal(result.ok, false);
-    assert.match(result.error, new RegExp(`this is ${entry.article} ${entry.label} export`));
-  }
 });
 
 test('parseSnapshot rejects a newer envelope version', () => {

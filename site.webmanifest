@@ -1,7 +1,7 @@
 {
   "name": "Tabletop Hacks",
   "short_name": "Tabletop Hacks",
-  "description": "Browser tools for tabletop gaming: generators, dice, initiative, timers, and score sheets. No account, no install.",
+  "description": "Browser tools for tabletop gaming: generators, dice, initiative, and a game tracker for turns, time, and scores. No account, no install.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

@@ -9,8 +9,6 @@
  */
 
 import { isValidEncounter } from './encounter.js';
-import { isValidBook } from './scoresheet.js';
-import { isValidGame } from './timer.js';
 import { KEY_PREFIX } from './store.js';
 
 /** Bump only for a breaking envelope change; a higher version is refused. */
@@ -34,20 +32,6 @@ export const SNAPSHOT_KINDS = {
     article: 'an',
     tool: 'Initiative Tracker',
     isValid: isValidEncounter,
-  },
-  score: {
-    key: 'score',
-    label: 'score sheets',
-    article: 'a',
-    tool: 'Score Tracker',
-    isValid: isValidBook,
-  },
-  timer: {
-    key: 'timer',
-    label: 'turn timer',
-    article: 'a',
-    tool: 'Turn Timer',
-    isValid: isValidGame,
   },
 };
 

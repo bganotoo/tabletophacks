@@ -12,11 +12,11 @@ const QUOTA_CODES = new Set([22, 1014]);
 const MESSAGES = {
   quota:
     'Browser storage is full, so that change was not saved. Export your work ' +
-    'to a file, then delete something you no longer need.',
+    'if this tool can, then delete something you no longer need.',
   unavailable:
     'This browser is blocking storage, so nothing can be saved. Your work will ' +
-    'be lost when you close the tab — export it first.',
-  unknown: 'That change could not be saved. Export your work to a file so it is not lost.',
+    'be lost when you close the tab — export it first if this tool can.',
+  unknown: 'That change could not be saved. Export your work if this tool can, so it is not lost.',
 };
 
 /**

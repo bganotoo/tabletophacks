@@ -23,9 +23,10 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-/** @param {Node} node */
+/** Empty a node. @template {Node} T @param {T} node @returns {T} */
 export function clearNode(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
+  return node;
 }
 
 let toastTimer = null;
@@ -35,8 +36,10 @@ export function toast(message) {
   let node = document.querySelector('.toast');
   if (!node) {
     node = el('div', { class: 'toast', role: 'status' });
-    document.body.append(node);
   }
+  // An open dialog sits above the whole page, so a toast has to join it there.
+  const host = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body;
+  if (node.parentNode !== host) host.append(node);
   node.textContent = message;
   node.classList.add('toast-visible');
   clearTimeout(toastTimer);
