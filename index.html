@@ -5,13 +5,13 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Tabletop Hacks</title>
 
-    <meta content="Free browser tools for tabletop RPGs and board games: random generators, a dice roller, initiative tracker, and a game tracker for turns, time, and scores. No account, no install." name="description" />
+    <meta content="Free helpers for Rail Baron, Smash Up, Qwixx, and 20 Express, plus random generators, dice, initiative, and a game tracker for tabletop nights. No account." name="description" />
     <link href="https://tabletophacks.com/" rel="canonical" />
 
     <meta content="website" property="og:type" />
     <meta content="Tabletop Hacks" property="og:site_name" />
     <meta content="Tabletop Hacks" property="og:title" />
-    <meta content="Free browser tools for tabletop RPGs and board games: random generators, a dice roller, initiative tracker, and a game tracker for turns, time, and scores. No account, no install." property="og:description" />
+    <meta content="Free helpers for Rail Baron, Smash Up, Qwixx, and 20 Express, plus random generators, dice, initiative, and a game tracker for tabletop nights. No account." property="og:description" />
     <meta content="https://tabletophacks.com/" property="og:url" />
     <meta content="https://tabletophacks.com/og-image.png" property="og:image" />
     <meta content="1200" property="og:image:width" />
@@ -26,124 +26,91 @@
     <meta content="#0d0d1a" name="theme-color" />
 
     <link href="style.css" rel="stylesheet" />
-    <script defer src="script.js" type="module"></script>
   </head>
   <body>
     <main>
-      <section class="hero">
-        <div class="hero-content">
-          <svg id="d20-icon" width="64" height="64" viewBox="0 0 64 64" fill="none"
-              xmlns="http://www.w3.org/2000/svg" aria-label="d20 die icon">
-            <!-- Outer pentagonal silhouette -->
-            <path d="M32 4 L58 20 L50 56 L14 56 L6 20 Z"
-                  stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
-            <!-- Horizontal divider across the two middle vertices -->
-            <line x1="6"  y1="20" x2="58" y2="20" stroke="#f59e0b" stroke-width="1.5" opacity="0.6"/>
-            <!-- Internal lines radiating from center point (32,40) — creates 5-triangle face pattern -->
-            <line x1="6"  y1="20" x2="32" y2="40" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
-            <line x1="58" y1="20" x2="32" y2="40" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
-            <line x1="32" y1="4"  x2="32" y2="40" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
-            <line x1="32" y1="40" x2="14" y2="56" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
-            <line x1="32" y1="40" x2="50" y2="56" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
-          </svg>
-          <h1 class="wordmark">Tabletop <span class="accent">Hacks</span></h1>
-          <p class="tagline">Tools for the table. No app required.</p>
-          <p class="pitch">
-            Free random generators, dice, initiative, and a game tracker for
-            game masters and game nights. Nothing to install and no account —
-            it runs on the phone already in your hand at the table.
-          </p>
-          <div class="hero-actions">
-            <a class="cta cta-primary" href="tools/generator/">Roll up an NPC</a>
-            <a class="cta" href="#tools">See all the tools</a>
-          </div>
-        </div>
-        <div class="scroll-chevron-wrapper">
-          <svg class="scroll-chevron" width="24" height="24" viewBox="0 0 24 24"
-              fill="none" aria-hidden="true">
-            <path d="M6 9 L12 15 L18 9"
-                  stroke="#8888aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </section>
-      <section class="showcase" aria-labelledby="showcase-heading">
-        <h2 class="tools-heading" id="showcase-heading">See it at the table</h2>
-        <div class="showcase-grid">
-          <figure class="shot shot-wide">
-            <img src="assets/shot-generator.webp" width="1200" height="640" loading="lazy"
-                 alt="The Generator showing a rolled NPC: a wool merchant named Dame Ram, with appearance, demeanor, voice, motivation, quirk, hit points, inventory, and home." />
-            <figcaption>One click for an NPC, a dungeon, a quest, a trap, or a day on the road. Every result can be rerolled a piece at a time, saved, or shared as a link.</figcaption>
-          </figure>
-          <figure class="shot shot-phone">
-            <img src="assets/shot-initiative.webp" width="390" height="640" loading="lazy"
-                 alt="The Initiative Tracker on a phone in round 3, with five combatants in turn order and conditions such as Burning and Blessed counting down." />
-            <figcaption>Initiative on your phone: turn order, rounds, and conditions that count themselves down.</figcaption>
-          </figure>
-        </div>
-        <ul class="reasons">
-          <li><strong>No account, ever.</strong> What you make stays in your browser.
-            <a href="/your-data/">Back it up</a> whenever you like.</li>
-          <li><strong>Built for the table.</strong> Big buttons on a phone, and a
-            reload never loses the fight.</li>
-          <li><strong>Make it yours.</strong> Write your own tables and templates
-            in the <a href="tools/workshop/">Workshop</a>.</li>
-        </ul>
-      </section>
-      <section class="tools-section" id="tools">
-        <h2 class="tools-heading">The Tools</h2>
-        <div class="tools-grid">
-          <a class="card card-live" href="tools/generator/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Random Generators</h3>
-            <p class="card-desc">NPCs, encounters, places, quests, loot, travel, and traps for GMs.</p>
+      <header class="site-header">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4 L58 20 L50 56 L14 56 L6 20 Z"
+                stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="6"  y1="20" x2="58" y2="20" stroke="#f59e0b" stroke-width="1.5" opacity="0.6"/>
+          <line x1="6"  y1="20" x2="32" y2="40" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+          <line x1="58" y1="20" x2="32" y2="40" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+          <line x1="32" y1="4"  x2="32" y2="40" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+          <line x1="32" y1="40" x2="14" y2="56" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+          <line x1="32" y1="40" x2="50" y2="56" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <h1 class="wordmark">Tabletop <span class="accent">Hacks</span></h1>
+      </header>
+      <section class="tools-section" aria-labelledby="games-heading">
+        <h2 class="tools-heading" id="games-heading">Game helpers</h2>
+        <div class="games-grid">
+          <a class="card game-card" href="games/20-express/">
+            <img src="assets/games/20-express.webp" width="353" height="520" alt="20 Express box" />
+            <div>
+              <h3 class="card-title">20 Express</h3>
+              <p class="card-desc">Digital score sheet.</p>
+            </div>
           </a>
-          <a class="card card-live" href="tools/workshop/">
-            <span class="badge badge-live">Live</span>
+          <a class="card game-card" href="games/qwixx/">
+            <img src="assets/games/qwixx.webp" width="336" height="520" alt="Qwixx box" />
+            <div>
+              <h3 class="card-title">Qwixx</h3>
+              <p class="card-desc">Digital score sheet.</p>
+            </div>
+          </a>
+          <a class="card game-card" href="games/rail-baron/">
+            <img src="assets/games/rail-baron.webp" width="377" height="520" alt="Rail Baron box" />
+            <div>
+              <h3 class="card-title">Rail Baron</h3>
+              <p class="card-desc">Destination rolls and trip payoffs.</p>
+            </div>
+          </a>
+          <a class="card game-card" href="games/smashup/">
+            <img src="assets/games/smash-up.webp" width="409" height="520" alt="Smash Up box" />
+            <div>
+              <h3 class="card-title">Smash Up</h3>
+              <p class="card-desc">Faction randomizer.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="tools-section" aria-labelledby="generators-heading">
+        <h2 class="tools-heading" id="generators-heading">Generators</h2>
+        <div class="tools-grid">
+          <a class="card" href="tools/generator/">
+            <h3 class="card-title">Random Generators</h3>
+            <p class="card-desc">NPCs, encounters, places, quests, loot, travel, and traps.</p>
+          </a>
+          <a class="card" href="tools/workshop/">
             <h3 class="card-title">Template Workshop</h3>
             <p class="card-desc">Build your own generators with tables and templates.</p>
           </a>
-          <a class="card card-live" href="tools/dice/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Dice Roller</h3>
-            <p class="card-desc">Roll any combination of polyhedral dice with modifiers.</p>
-          </a>
-          <a class="card card-live" href="tools/initiative/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Initiative Tracker</h3>
-            <p class="card-desc">Manage turn order and conditions in combat.</p>
-          </a>
-          <a class="card card-live" href="tools/game/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Game Tracker</h3>
-            <p class="card-desc">Turn order, turn timers, and scores for any board game.</p>
-          </a>
-          <a class="card card-live" href="games/rail-baron/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Rail Baron Helper</h3>
-            <p class="card-desc">Destination rolls and trip payoffs for the classic train game.</p>
-          </a>
-          <a class="card card-live" href="games/smashup/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Smash Up Helper</h3>
-            <p class="card-desc">Balanced faction pairings, with a strategy for each.</p>
-          </a>
-          <a class="card card-live" href="games/qwixx/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">Qwixx Helper</h3>
-            <p class="card-desc">Tap-to-mark score sheets that lock rows and add up the score.</p>
-          </a>
-          <a class="card card-live" href="games/20-express/">
-            <span class="badge badge-live">Live</span>
-            <h3 class="card-title">20 Express Helper</h3>
-            <p class="card-desc">Score sheets that mark each series and add up the score.</p>
-          </a>
-          <a class="card card-live" href="tools/reference/">
-            <span class="badge badge-live">Live</span>
+          <a class="card" href="tools/reference/">
             <h3 class="card-title">Syntax Reference</h3>
-            <p class="card-desc">Every piece of template syntax, with live examples you can reroll.</p>
+            <p class="card-desc">Every piece of template syntax, with live examples.</p>
           </a>
         </div>
       </section>
+      <section class="tools-section" aria-labelledby="more-heading">
+        <h2 class="tools-heading" id="more-heading">More tools</h2>
+        <div class="tools-grid">
+          <a class="card" href="tools/game/">
+            <h3 class="card-title">Game Tracker</h3>
+            <p class="card-desc">Turn order, turn timers, and scores for any board game.</p>
+          </a>
+          <a class="card" href="tools/dice/">
+            <h3 class="card-title">Dice Roller</h3>
+            <p class="card-desc">Any combination of polyhedral dice, with modifiers.</p>
+          </a>
+          <a class="card" href="tools/initiative/">
+            <h3 class="card-title">Initiative Tracker</h3>
+            <p class="card-desc">Turn order and conditions in combat.</p>
+          </a>
+        </div>
+      </section>
+      <p class="image-note">Game names and box art belong to their publishers. Tabletop Hacks is not affiliated with them.</p>
       <footer class="site-footer">
         <nav aria-label="Site">
           <a href="/">Home</a>

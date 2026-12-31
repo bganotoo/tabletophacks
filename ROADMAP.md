@@ -189,6 +189,10 @@ Left open deliberately:
 
 ### Landing page & conversion
 
+*2026-12-31: the landing page was rebuilt around the game helpers, without
+marketing copy ([spec](docs/superpowers/specs/2026-12-31-homepage-design.md)).
+The screenshots, pitch, and Live badges described below are gone.*
+
 - [ ] **Email capture** (a Buttondown or ConvertKit embed — static-friendly).
   Highest-leverage item on the whole roadmap: without a list, the first paid
   pack launches to nobody.
