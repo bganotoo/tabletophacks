@@ -7,9 +7,22 @@ import { cleanConfig, presetConfig } from './gametracker.js';
  * Ready-made setups for popular games, offered above the user's own presets.
  * To add one, append `{ name, config }`: `config` takes any DEFAULT_CONFIG
  * fields, with `categories` as plain names. gamepresets.test.js checks them.
- * @type {{ name: string, config: object }[]}
+ * When the rounds depend on how many are playing, add `roundsByPlayers`.
+ * @type {{ name: string, config: object, roundsByPlayers?: Record<number, number> }[]}
  */
-export const BUILTIN_PRESETS = [];
+export const BUILTIN_PRESETS = [
+  // One round per wild rank, 3s through Kings.
+  { name: 'Five Crowns', config: { rounds: 11, lowWins: true, rotateFirst: true } },
+  { name: 'Pit', config: { target: 500 } },
+  // Rounds run until one deals out all 60 cards.
+  { name: 'Wizard', config: { rotateFirst: true }, roundsByPlayers: { 3: 20, 4: 15, 5: 12, 6: 10 } },
+];
+
+/** A preset's config for this many players. */
+export function configFor({ config, roundsByPlayers }, playerCount) {
+  const rounds = roundsByPlayers?.[playerCount];
+  return rounds ? { ...config, rounds } : config;
+}
 
 /** Add an entry, or replace the one with the same name (ignoring case). */
 export function saveNamed(list, entry) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILTIN_PRESETS, saveNamed, removeSaved, loadGroups, loadPresets, isValidPresetConfig } from './gamepresets.js';
+import { BUILTIN_PRESETS, configFor, saveNamed, removeSaved, loadGroups, loadPresets, isValidPresetConfig } from './gamepresets.js';
 import { DEFAULT_CONFIG } from './gametracker.js';
 
 test('every built-in preset is named once and playable', () => {
@@ -9,7 +9,22 @@ test('every built-in preset is named once and playable', () => {
   for (const p of BUILTIN_PRESETS) {
     assert.ok(p.name.trim());
     assert.ok(isValidPresetConfig({ ...DEFAULT_CONFIG, ...p.config }), p.name);
+    for (const count of Object.keys(p.roundsByPlayers ?? {})) {
+      assert.ok(isValidPresetConfig({ ...DEFAULT_CONFIG, ...configFor(p, Number(count)) }), `${p.name} for ${count}`);
+    }
   }
+});
+
+test('configFor picks the rounds for the player count, else the preset\'s own', () => {
+  const preset = { name: 'P', config: { rounds: 7, lowWins: true }, roundsByPlayers: { 3: 20 } };
+  assert.deepEqual(configFor(preset, 3), { rounds: 20, lowWins: true });
+  assert.deepEqual(configFor(preset, 9), preset.config);
+  assert.deepEqual(configFor({ name: 'Q', config: { rounds: 7 } }, 3), { rounds: 7 });
+});
+
+test('a preset saved before newer options existed still loads', () => {
+  const old = { id: 'a', name: 'P', config: { categories: ['Score'], turns: 1, rounds: 3, turnSeconds: null, lowWins: false } };
+  assert.deepEqual(loadPresets([old]), [old]);
 });
 
 test('saveNamed adds, or replaces a same-named entry in place', () => {

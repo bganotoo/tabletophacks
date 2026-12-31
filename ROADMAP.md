@@ -184,7 +184,8 @@ Left open deliberately:
   `confirm()`. The Workshop keeps its meter and links here.)*
 - [ ] **Built-in Game Tracker presets for popular games.** The slot is ready:
   `BUILTIN_PRESETS` in `tools/shared/gamepresets.js` ([design
-  spec](docs/superpowers/specs/2026-12-31-game-tracker-design.md)).
+  spec](docs/superpowers/specs/2026-12-31-game-tracker-design.md)). Added so
+  far: Five Crowns, Pit, Wizard.
 
 ### Landing page & conversion
 

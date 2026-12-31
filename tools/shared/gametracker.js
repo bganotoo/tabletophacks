@@ -23,11 +23,13 @@ export const DEFAULT_CONFIG = Object.freeze({
   categories: ['Score'],
   turns: 1,
   rounds: null, // null: play until you stop
+  target: null, // a total that makes the current round the last one
   turnSeconds: null, // null: count up, no limit
   lowWins: false,
+  rotateFirst: false, // each round starts with the next player along
 });
 
-export const LIMITS = Object.freeze({ categories: 40, turns: 20, rounds: 200, turnSeconds: 86400 });
+export const LIMITS = Object.freeze({ categories: 40, turns: 20, rounds: 200, target: 1000000, turnSeconds: 86400 });
 
 function cleanName(name, what) {
   const trimmed = String(name ?? '').trim();
@@ -48,8 +50,8 @@ function wholeNumber(value, what, max) {
 // --- configuration ---------------------------------------------------------
 
 /**
- * Validate a configuration from a form, a preset, or a game. Blank rounds or
- * seconds mean "no limit"; blank turns means 1. Categories may be plain names
+ * Validate a configuration from a form, a preset, or a game. Blank rounds,
+ * target, or seconds mean "no limit"; blank turns means 1. Categories may be plain names
  * or `{ id, name }`, and any without an id gets one from `makeId`.
  */
 export function cleanConfig(raw, makeId) {
@@ -69,19 +71,23 @@ export function cleanConfig(raw, makeId) {
     categories,
     turns: isBlank(raw.turns) ? 1 : wholeNumber(raw.turns, 'turns per round', LIMITS.turns),
     rounds: isBlank(raw.rounds) ? null : wholeNumber(raw.rounds, 'rounds', LIMITS.rounds),
+    target: isBlank(raw.target) ? null : wholeNumber(raw.target, 'the target score', LIMITS.target),
     turnSeconds,
     lowWins: Boolean(raw.lowWins),
+    rotateFirst: Boolean(raw.rotateFirst),
   };
 }
 
 /** The part of a game or config a preset keeps: no ids, no play state. */
-export function presetConfig({ categories, turns, rounds, turnSeconds, lowWins }) {
+export function presetConfig({ categories, turns, rounds, target, turnSeconds, lowWins, rotateFirst }) {
   return {
     categories: categories.map((c) => (typeof c === 'string' ? c : c.name)),
     turns,
     rounds,
+    target,
     turnSeconds,
     lowWins,
+    rotateFirst,
   };
 }
 
@@ -142,6 +148,7 @@ export function createGame({ id, name, players, config }) {
     round: 1,
     turn: 1,
     activeIndex: 0,
+    firstIndex: 0, // who started this round
     over: false,
     running: false,
     turnStartedAt: null,
@@ -166,15 +173,14 @@ export function updateSetup(game, { name, config }) {
       }),
     );
   }
-  const extended = config.rounds === null || config.rounds > game.round;
-  return {
+  const next = {
     ...game,
     ...config,
     name: cleanName(name, 'the game name'),
     scores,
     turn: Math.min(game.turn, config.turns),
-    over: game.over && !extended,
   };
+  return { ...next, over: game.over && isLastRound(next) };
 }
 
 const countScores = (game) =>
@@ -187,16 +193,24 @@ export function scoresLost(before, after) {
 
 // --- players ---------------------------------------------------------------
 
-/** Edit the player list while keeping the same player active. */
+/** Edit the player list while keeping the same player active, and the same one
+ *  first if the start rotates. */
 function withPlayers(game, players) {
-  const activeId = game.players[game.activeIndex].id;
-  const found = players.findIndex((p) => p.id === activeId);
-  if (found >= 0) return { ...game, players, activeIndex: found };
+  const indexNow = (i) => players.findIndex((p) => p.id === game.players[i].id);
+  let firstIndex = 0;
+  if (game.rotateFirst) {
+    const kept = indexNow(game.firstIndex);
+    firstIndex = kept >= 0 ? kept : game.firstIndex % players.length;
+  }
+  const found = indexNow(game.activeIndex);
+  if (found >= 0) return { ...game, players, firstIndex, activeIndex: found };
   // The active player left: whoever takes their place starts a fresh turn.
+  const played = wrap(game, game.activeIndex - game.firstIndex);
   return {
     ...game,
     players,
-    activeIndex: Math.min(game.activeIndex, players.length - 1),
+    firstIndex,
+    activeIndex: (firstIndex + Math.min(played, players.length - 1)) % players.length,
     running: false,
     turnStartedAt: null,
     turnElapsedBeforePause: 0,
@@ -272,6 +286,19 @@ export function playerTotalMs(game, id, now) {
 
 // --- turns -----------------------------------------------------------------
 
+/** A player index, wrapped around the table. */
+function wrap(game, index) {
+  const n = game.players.length;
+  return ((index % n) + n) % n;
+}
+
+/** Whether finishing this round finishes the game: it is the last one, or
+ *  someone has reached the target score. */
+export function isLastRound(game) {
+  if (game.rounds !== null && game.round >= game.rounds) return true;
+  return game.target !== null && game.players.some((p) => playerTotal(game, p.id) >= game.target);
+}
+
 /** Bank the live turn onto the active player and restart the clock. */
 function bank(game, now) {
   const elapsed = turnElapsedMs(game, now);
@@ -284,18 +311,18 @@ function bank(game, now) {
 /** Enter the next round, or end the game after the last one. A finished game
  *  stays on its final position, so `goBack` can reopen it. */
 function advanceRound(game) {
-  if (game.rounds !== null && game.round >= game.rounds) {
-    return { ...game, over: true, running: false, turnStartedAt: null };
-  }
-  return { ...game, round: game.round + 1, turn: 1, activeIndex: 0 };
+  if (isLastRound(game)) return { ...game, over: true, running: false, turnStartedAt: null };
+  const first = game.rotateFirst ? wrap(game, game.firstIndex + 1) : 0;
+  return { ...game, round: game.round + 1, turn: 1, firstIndex: first, activeIndex: first };
 }
 
 /** Hand off to the next player, rolling into the next turn and round. */
 export function endTurn(game, now) {
   if (game.over) return game;
   const banked = bank(game, now);
-  if (game.activeIndex + 1 < game.players.length) return { ...banked, activeIndex: game.activeIndex + 1 };
-  if (game.turn < game.turns) return { ...banked, turn: game.turn + 1, activeIndex: 0 };
+  const next = wrap(game, game.activeIndex + 1);
+  if (next !== game.firstIndex) return { ...banked, activeIndex: next };
+  if (game.turn < game.turns) return { ...banked, turn: game.turn + 1, activeIndex: next };
   return advanceRound(banked);
 }
 
@@ -305,7 +332,7 @@ export function endRound(game, now) {
 }
 
 export function canGoBack(game) {
-  return game.over || game.round > 1 || game.turn > 1 || game.activeIndex > 0;
+  return game.over || game.round > 1 || game.turn > 1 || game.activeIndex !== game.firstIndex;
 }
 
 /** Step back one player, for a turn ended by mistake; reopens a finished game. */
@@ -313,10 +340,11 @@ export function goBack(game, now) {
   if (!canGoBack(game)) return game;
   if (game.over) return { ...game, over: false };
   const banked = bank(game, now);
-  if (game.activeIndex > 0) return { ...banked, activeIndex: game.activeIndex - 1 };
-  const last = { ...banked, activeIndex: game.players.length - 1 };
-  if (game.turn > 1) return { ...last, turn: game.turn - 1 };
-  return { ...last, round: game.round - 1, turn: game.turns };
+  const previous = { ...banked, activeIndex: wrap(game, game.activeIndex - 1) };
+  if (game.activeIndex !== game.firstIndex) return previous;
+  if (game.turn > 1) return { ...previous, turn: game.turn - 1 };
+  const first = game.rotateFirst ? wrap(game, game.firstIndex - 1) : 0;
+  return { ...banked, round: game.round - 1, turn: game.turns, firstIndex: first, activeIndex: wrap(game, first - 1) };
 }
 
 // --- scores ----------------------------------------------------------------
@@ -394,7 +422,10 @@ export function isValidGame(g) {
     g.players.every((p) => isNamed(p) && Number.isFinite(p.totalMs)) &&
     Array.isArray(g.categories) && g.categories.length > 0 && g.categories.every(isNamed) &&
     isCount(g.turns) && (g.rounds === null || isCount(g.rounds)) &&
+    (g.target === null || isCount(g.target)) &&
     (g.turnSeconds === null || isCount(g.turnSeconds)) &&
+    typeof g.rotateFirst === 'boolean' &&
+    Number.isInteger(g.firstIndex) && g.firstIndex >= 0 && g.firstIndex < g.players.length &&
     typeof g.lowWins === 'boolean' && typeof g.over === 'boolean' &&
     isCount(g.round) && isCount(g.turn) &&
     Number.isInteger(g.activeIndex) && g.activeIndex >= 0 && g.activeIndex < g.players.length &&
@@ -406,9 +437,12 @@ export function isValidGame(g) {
   );
 }
 
+/** What a game saved before these options existed is taken to mean. */
+const ADDED_LATER = { target: null, rotateFirst: false, firstIndex: 0 };
+
 /** Read a stored book, keeping the games that are intact. */
 export function loadBook(value) {
-  const games = Array.isArray(value?.games) ? value.games.filter(isValidGame) : [];
+  const games = Array.isArray(value?.games) ? value.games.map((g) => ({ ...ADDED_LATER, ...g })).filter(isValidGame) : [];
   const open = games.find((g) => g.id === value.activeId) ?? games.at(-1);
   return { activeId: open?.id ?? null, games };
 }

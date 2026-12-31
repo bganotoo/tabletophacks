@@ -2,6 +2,7 @@
  *  DOM only. It returns the answers; app.js turns them into a game. */
 
 import { el, clearNode, toast, confirmDialog, promptDialog } from '../shared/ui.js';
+import { configFor } from '../shared/gamepresets.js';
 import { cleanConfig, presetConfig, LIMITS, TrackerError } from '../shared/gametracker.js';
 
 /**
@@ -178,17 +179,30 @@ export function setupDialog({ players, name, config, canCancel, library, makeId 
       el('input', { type: 'number', min: 1, max, step: 1, inputmode: 'numeric', placeholder });
     const gameName = el('input', { type: 'text', autocomplete: 'off', spellcheck: 'false' });
     const rounds = number(LIMITS.rounds, 'No limit');
+    const target = number(LIMITS.target, 'No target');
     const turns = number(LIMITS.turns, '1');
     const seconds = number(LIMITS.turnSeconds, 'No limit');
     const lowWins = el('input', { type: 'checkbox' });
+    const rotateFirst = el('input', { type: 'checkbox' });
     const field = (label, control) => el('label', { class: 'setup-field' }, el('span', {}, label), control);
 
     const fill = (from) => {
       categories.set(from.categories.map((c) => (typeof c === 'string' ? { name: c } : c)));
       rounds.value = from.rounds ?? '';
+      target.value = from.target ?? '';
       turns.value = from.turns ?? 1;
       seconds.value = from.turnSeconds ?? '';
       lowWins.checked = Boolean(from.lowWins);
+      rotateFirst.checked = Boolean(from.rotateFirst);
+    };
+    /** The last preset picked, and the rounds it filled in. */
+    let picked = null;
+    const pickedRounds = () => String(configFor(picked.preset, roster.get().length).rounds ?? '');
+    /** Follow a change of players, unless the rounds were edited since. */
+    const refreshRounds = () => {
+      if (!picked || rounds.value !== picked.rounds) return;
+      picked.rounds = pickedRounds();
+      rounds.value = picked.rounds;
     };
     /** The form as a valid config, or null after saying what is wrong. */
     const read = () => {
@@ -196,7 +210,8 @@ export function setupDialog({ players, name, config, canCancel, library, makeId 
       try {
         return cleanConfig({
           categories: categories.get(), turns: turns.value, rounds: rounds.value,
-          turnSeconds: seconds.value, lowWins: lowWins.checked,
+          target: target.value, turnSeconds: seconds.value,
+          lowWins: lowWins.checked, rotateFirst: rotateFirst.checked,
         }, makeId);
       } catch (err) {
         if (!(err instanceof TrackerError)) throw err;
@@ -206,8 +221,10 @@ export function setupDialog({ players, name, config, canCancel, library, makeId 
     };
     const fields = el('form', { class: 'setup-fields', id: 'setup-fields' },
       field('Game name', gameName),
-      field('Rounds', rounds), field('Turns per round', turns), field('Seconds per turn', seconds),
+      field('Rounds', rounds), field('Play to (points)', target),
+      field('Turns per round', turns), field('Seconds per turn', seconds),
       el('label', { class: 'setup-check' }, lowWins, 'Lowest score wins'),
+      el('label', { class: 'setup-check' }, rotateFirst, 'First player rotates each round'),
     );
     fields.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -218,7 +235,13 @@ export function setupDialog({ players, name, config, canCancel, library, makeId 
     const presets = savedPicker({
       label: 'Use a preset…', builtinLabel: 'Popular games', savedLabel: 'Your presets',
       source: library.presets,
-      onPick: (preset) => { fill(preset.config); gameName.value = preset.name; start.focus(); },
+      onPick: (preset) => {
+        fill(preset.config);
+        picked = { preset, rounds: rounds.value };
+        refreshRounds();
+        gameName.value = preset.name;
+        start.focus();
+      },
     });
     const savePreset = el('button', { class: 'btn btn-small', type: 'button' }, 'Save as preset');
     savePreset.addEventListener('click', async () => {
@@ -245,6 +268,7 @@ export function setupDialog({ players, name, config, canCancel, library, makeId 
       gameStep.hidden = which !== 'game';
       title.textContent = editing ? 'Game setup' : which === 'players' ? 'Who is playing?' : 'What are you playing?';
       dialog.scrollTop = 0;
+      if (which === 'game') refreshRounds();
       if (which === 'players') roster.focus();
       else start.focus({ preventScroll: true });
     }

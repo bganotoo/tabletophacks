@@ -183,6 +183,8 @@ function render() {
   const slot = { round: g.round, turn: g.turn };
   const active = g.players[g.activeIndex];
   $('round').textContent = g.rounds ? `Round ${g.round} of ${g.rounds}` : `Round ${g.round}`;
+  $('target').textContent = g.target === null ? '' : `Playing to ${g.target}`;
+  $('target').hidden = g.target === null;
   $('turn').textContent = g.turns > 1 ? `Turn ${g.turn} of ${g.turns}` : '';
   $('turn').hidden = g.turns === 1;
 
@@ -195,7 +197,6 @@ function render() {
   }
   for (const id of ['readout', 'readout-label', 'end-turn', 'toggle', 'reset-clock', 'end-round']) $(id).hidden = g.over;
   $('toggle').textContent = g.running ? 'Pause clock' : 'Start clock';
-  $('end-round').textContent = g.rounds === g.round ? 'Finish game' : 'Next round';
   $('back').disabled = !T.canGoBack(g);
 
   clearNode($('grid')).append(scoreTable(g));
@@ -278,6 +279,9 @@ function paint() {
     nodes.time.textContent = T.formatClock(T.playerTotalMs(g, p.id, now));
     nodes.cell.classList.toggle('gt-leader', leading.includes(p));
   }
+
+  // Here, not in render(): typing a score can reach the target.
+  $('end-round').textContent = T.isLastRound(g) ? 'Finish game' : 'Next round';
 
   const names = nameTheWinners.format(leading.map((p) => p.name));
   $('active-name').textContent = !g.over

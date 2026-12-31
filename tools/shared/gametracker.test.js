@@ -17,20 +17,21 @@ test('cleanConfig: blanks mean no limit, and names get ids', () => {
   const c = T.cleanConfig({ categories: [' Gold ', { id: 'x', name: 'War' }], turns: '', rounds: '', turnSeconds: '0' }, () => 'new');
   assert.deepEqual(c, {
     categories: [{ id: 'new', name: 'Gold' }, { id: 'x', name: 'War' }],
-    turns: 1, rounds: null, turnSeconds: null, lowWins: false,
+    turns: 1, rounds: null, target: null, turnSeconds: null, lowWins: false, rotateFirst: false,
   });
   assert.equal(T.cleanConfig({ categories: ['a'], rounds: '5' }, id).rounds, 5);
+  assert.equal(T.cleanConfig({ categories: ['a'], target: '500' }, id).target, 500);
 });
 
 test('cleanConfig refuses what cannot be played', () => {
-  for (const bad of [{ categories: [] }, { categories: [' '] }, { turns: 0 }, { turns: 1.5 }, { rounds: -1 }, { rounds: 'x' }, { rounds: 9999 }, { turnSeconds: -5 }]) {
+  for (const bad of [{ categories: [] }, { categories: [' '] }, { turns: 0 }, { turns: 1.5 }, { rounds: -1 }, { rounds: 'x' }, { rounds: 9999 }, { turnSeconds: -5 }, { target: 0 }, { target: 'x' }]) {
     assert.throws(() => config(bad), T.TrackerError, JSON.stringify(bad));
   }
 });
 
 test('presetConfig strips ids and play state', () => {
   assert.deepEqual(T.presetConfig(game({ categories: ['A', 'B'], rounds: 3 })), {
-    categories: ['A', 'B'], turns: 1, rounds: 3, turnSeconds: null, lowWins: false,
+    categories: ['A', 'B'], turns: 1, rounds: 3, target: null, turnSeconds: null, lowWins: false, rotateFirst: false,
   });
 });
 
@@ -74,6 +75,55 @@ test('endRound skips the rest of a round, and finishes the last one', () => {
   g = T.endRound(g, 0);
   assert.deepEqual(at(g), [2, 1, 'Ann']);
   assert.equal(T.endRound(g, 0).over, true);
+});
+
+test('a target ends the game only once its round is finished', () => {
+  let g = game({ target: 10 });
+  const c = g.categories[0].id;
+  g = T.setScore(g, 'ann', S(1), c, 9);
+  assert.equal(T.isLastRound(g), false);
+  assert.equal(T.endRound(g, 0).over, false);
+  g = T.setScore(g, 'ann', S(1), c, 10);
+  assert.equal(T.isLastRound(g), true);
+  g = T.endTurn(g, 0);
+  assert.deepEqual([at(g), g.over], [[1, 1, 'Ben'], false], 'everyone finishes the round');
+  g = T.endTurn(g, 0);
+  assert.equal(g.over, true);
+  assert.equal(T.goBack(g, 0).over, false);
+  const edit = (over) => T.updateSetup(g, { name: 'X', config: { ...config(over), categories: g.categories } });
+  assert.equal(edit({ target: 10 }).over, true);
+  assert.equal(edit({ target: 20 }).over, false, 'a higher target reopens it');
+  assert.equal(edit({ target: 20, rounds: 1 }).over, true, 'the round limit still applies');
+});
+
+test('rotateFirst: each round starts one player later, and goBack retraces it', () => {
+  let g = game({ turns: 2, rounds: 4, rotateFirst: true }, ['Ann', 'Ben', 'Cy']);
+  const path = [];
+  while (!g.over) { path.push(at(g)); g = T.endTurn(g, 0); }
+  const order = (round) => path.filter((p) => p[0] === round).map((p) => p[2][0]).join('');
+  assert.deepEqual([1, 2, 3, 4].map(order), ['ABCABC', 'BCABCA', 'CABCAB', 'ABCABC']);
+  while (path.length) { g = T.goBack(g, 0); assert.deepEqual(at(g), path.pop()); }
+  assert.equal(T.canGoBack(g), false);
+  assert.equal(at(T.endRound(g, 0))[2], 'Ben');
+});
+
+test('rotateFirst survives players coming and going', () => {
+  const names = ['Ann', 'Ben', 'Cy'];
+  const start = game({ rotateFirst: true }, names);
+  const second = T.endRound(start, 0); // Ben starts
+  const rest = (g) => {
+    const seen = [];
+    for (const { round } = g; g.round === round; g = T.endTurn(g, 0)) seen.push(at(g)[2]);
+    return [...seen, '|', at(g)[2]];
+  };
+  assert.deepEqual(rest(T.addPlayer(second, { id: 'dee', name: 'Dee' })), ['Ben', 'Cy', 'Dee', 'Ann', '|', 'Cy']);
+  assert.deepEqual(rest(T.removePlayer(second, 'ann')), ['Ben', 'Cy', '|', 'Cy']);
+  assert.deepEqual(rest(T.removePlayer(second, 'ben')), ['Cy', 'Ann', '|', 'Ann'], 'the next player starts instead');
+  assert.deepEqual(rest(T.removePlayer(T.endRound(second, 0), 'cy')), ['Ann', 'Ben', '|', 'Ben'], 'wrapping past the end');
+  const last = T.endTurn(T.endTurn(second, 0), 0);
+  assert.deepEqual(rest(T.removePlayer(last, 'ann')), ['Cy', '|', 'Cy'], 'a leaving last player does not restart the round');
+  const off = T.updateSetup(second, { name: 'X', config: config() });
+  assert.deepEqual(rest(off), ['Ben', 'Cy', 'Ann', '|', 'Ann'], 'turning it off lets this round finish');
 });
 
 test('the clock is computed, pauses, and banks on hand-off', () => {
@@ -205,6 +255,13 @@ test('loadBook round-trips good games, drops damaged ones, repairs activeId', ()
   ];
   assert.deepEqual(T.loadBook({ activeId: 'gone', games: [...damaged, g] }), { activeId: g.id, games: [g] });
   for (const junk of [null, undefined, 7, 'x', [], {}]) assert.deepEqual(T.loadBook(junk), T.createBook());
+});
+
+test('loadBook fills in options that older saved games lack', () => {
+  const g = game();
+  const { target, rotateFirst, firstIndex, ...old } = g;
+  assert.deepEqual(T.loadBook({ activeId: g.id, games: [old] }).games, [g]);
+  assert.deepEqual(T.loadBook({ games: [{ ...g, firstIndex: 5 }, { ...g, target: 'x' }] }).games, []);
 });
 
 test('clock formats', () => {
