@@ -1,4 +1,4 @@
-/** Rail Baron Helper: thin DOM wiring over railbaron.js, where the tested game
+/** Rail Baron Lookups: thin DOM wiring over railbaron.js, where the tested game
  *  logic lives. One card per player, each with a single main button that is
  *  always the next thing that player does. */
 

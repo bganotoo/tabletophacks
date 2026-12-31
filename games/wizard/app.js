@@ -1,4 +1,4 @@
-/** Wizard Helper: thin DOM wiring over wizard.js, where the tested rules live.
+/** Wizard Score Sheet: thin DOM wiring over wizard.js, where the tested rules live.
  *  One device keeps score for the table, like the printed pad. */
 
 import * as W from './wizard.js';

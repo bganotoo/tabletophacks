@@ -1,4 +1,4 @@
-/** Smash Up Helper: thin DOM wiring over smashup.js, where the tested logic
+/** Smash Up Randomizer: thin DOM wiring over smashup.js, where the tested logic
  *  lives. Two screens on one page: the pairings, and #settings. */
 
 import {

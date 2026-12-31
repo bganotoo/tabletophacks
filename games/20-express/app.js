@@ -1,4 +1,4 @@
-/** 20 Express Helper: thin DOM wiring over twentyexpress.js, where the tested
+/** 20 Express Score Sheet: thin DOM wiring over twentyexpress.js, where the tested
  *  rules live. A lone player gets just their train; more get a tab each. */
 
 import {

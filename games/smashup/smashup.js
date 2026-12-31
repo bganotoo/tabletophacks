@@ -1,4 +1,4 @@
-/** Smash Up Helper logic: pair write-ups, balanced line-ups, and settings.
+/** Smash Up Randomizer logic: pair write-ups, balanced line-ups, and settings.
  *  Pure; randomness is passed in. See data.js for the facts it works from, and
  *  names.js for pair names. */
 

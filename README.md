@@ -6,11 +6,11 @@ A static site of browser-based tools for tabletop gaming, live at **tabletophack
 
 ## The tools
 
-- **[Rail Baron Helper](games/rail-baron/)** — rolls destinations and looks up trip payoffs for the board game Rail Baron.
-- **[Smash Up Helper](games/smashup/)** — suggests balanced faction pairings for the card game Smash Up, with a strategy for each.
-- **[Qwixx Helper](games/qwixx/)** — score sheets for the dice game Qwixx, for one player or a whole table, with locked rows and scoring worked out for you.
-- **[20 Express Helper](games/20-express/)** — score sheets for the number game 20 Express (also called Streams), for one player or a whole table, with every series marked and scored for you.
-- **[Wizard Helper](games/wizard/)** — a score pad for the card game Wizard: enter bids and tricks with one tap each, and it keeps the scores and the deal.
+- **[Rail Baron Lookups](games/rail-baron/)** — rolls destinations and looks up trip payoffs for the board game Rail Baron.
+- **[Smash Up Randomizer](games/smashup/)** — suggests balanced faction pairings for the card game Smash Up, with a strategy for each.
+- **[Qwixx Score Sheet](games/qwixx/)** — score sheets for the dice game Qwixx, for one player or a whole table, with locked rows and scoring worked out for you.
+- **[20 Express Score Sheet](games/20-express/)** — score sheets for the number game 20 Express (also called Streams), for one player or a whole table, with every series marked and scored for you.
+- **[Wizard Score Sheet](games/wizard/)** — a score pad for the card game Wizard: enter bids and tricks with one tap each, and it keeps the scores and the deal.
 - **[Random Generators](tools/generator/)** — roll up NPCs, encounters, settlements, dungeons, quests, loot, travel days, and traps. Every result has a link that reproduces it exactly; save favorites to a local library and export them as JSON.
 - **[Template Workshop](tools/workshop/)** — write your own generator packs as JSON with live validation and preview. Custom packs show up in the Generator automatically and can build on (or override) the built-in word tables.
 - **[Syntax Reference](tools/reference/)** — every piece of template syntax, each with a live example you can reroll.

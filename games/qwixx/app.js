@@ -1,4 +1,4 @@
-/** Qwixx Helper: thin DOM wiring over qwixx.js, where the tested rules live.
+/** Qwixx Score Sheet: thin DOM wiring over qwixx.js, where the tested rules live.
  *  A lone player gets just their board. With more, a narrow screen shows one
  *  board at a time behind tabs, and a wide one shows them side by side. */
 
