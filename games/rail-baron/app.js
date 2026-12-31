@@ -3,7 +3,7 @@
  *  always the next thing that player does. */
 
 import {
-  REGION_NAMES, addPlayer, chartDifferences, chooseRegion, collect, createGame, isValidGame, newGame,
+  REGION_NAMES, addPlayer, chartDifferences, chooseRegion, collect, createGame, isStarted, isValidGame, newGame,
   parity, payoff, regionOf, removePlayer, renamePlayer, rollTrip, setAutoReroll, setChart, setCity,
   total,
 } from './railbaron.js';
@@ -11,6 +11,7 @@ import { REGIONS } from './data.js';
 import { RNG } from '../../gen/rng.js';
 import { el, clearNode, toast, uid, confirmDialog } from '../../tools/shared/ui.js';
 import { createStore } from '../../tools/shared/store.js';
+import { gameSlot } from '../../tools/shared/gameslot.js';
 
 const store = createStore(undefined, { onError: (e) => toast(e.message) });
 const KEY = 'rail-baron';
@@ -26,13 +27,14 @@ const addName = document.getElementById('add-name');
 const addBtn = document.getElementById('add-btn');
 const gameActions = document.getElementById('game-actions');
 const undoBtn = document.getElementById('undo-btn');
+const previousBtn = document.getElementById('previous-btn');
 const statusLine = document.getElementById('status');
 const chartInputs = [...document.querySelectorAll('input[name="chart"]')];
 const autoReroll = document.getElementById('auto-reroll');
 const diffList = document.getElementById('chart-diffs');
 
-let state = store.get(KEY, null);
-if (!isValidGame(state)) state = createGame();
+const slot = gameSlot(store, KEY, { isValid: isValidGame, isStarted, create: createGame, renew: newGame });
+let state = slot.opening;
 let lastAct = -Infinity;
 const undo = [];
 /** Players whose edit panel is open, so a redraw keeps it open. */
@@ -43,7 +45,7 @@ const find = (id) => state.players.find((p) => p.id === id);
 
 function save(next) {
   state = next;
-  store.set(KEY, state);
+  slot.save(state);
 }
 
 function saveUndoable(next) {
@@ -211,6 +213,7 @@ function render(rolled = null) {
   for (const p of state.players) list.append(card(p, p.id === rolled));
   gameActions.hidden = !state.players.length && !undo.length;
   undoBtn.disabled = !undo.length;
+  previousBtn.hidden = !slot.previous(state);
   addBtn.classList.toggle('btn-primary', !state.players.length);
   for (const input of chartInputs) input.checked = input.value === (state.chart ?? 'printed');
   autoReroll.checked = Boolean(state.autoReroll);
@@ -271,9 +274,16 @@ undoBtn.addEventListener('click', () => {
   statusLine.textContent = 'Undone.';
 });
 
+previousBtn.addEventListener('click', () => {
+  save(slot.reload());
+  undo.length = 0;
+  render();
+  statusLine.textContent = 'Previous game reloaded.';
+});
+
 document.getElementById('new-btn').addEventListener('click', async () => {
   const question = 'Start a new game? Players stay, but their cities are cleared.';
-  if (await confirmDialog(question, { confirmText: 'New game', danger: true })) commit(newGame(state));
+  if (await confirmDialog(question, { confirmText: 'New game', danger: true })) commit(slot.renew(state));
 });
 
 renderDifferences();

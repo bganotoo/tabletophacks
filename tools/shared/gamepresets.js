@@ -63,3 +63,29 @@ export function loadPresets(value) {
   if (!Array.isArray(value)) return [];
   return value.filter((p) => isEntry(p) && isValidPresetConfig(p.config));
 }
+
+/**
+ * The saved groups as a source for `savedPicker`. Every page that asks who is
+ * playing shares the one list.
+ * @param {{ get: Function, set: Function }} store
+ * @param {() => string} makeId
+ */
+export function groupSource(store, makeId) {
+  const KEY = 'game-groups';
+  let groups = loadGroups(store.get(KEY, null));
+  const keep = (next) => {
+    groups = next;
+    store.set(KEY, groups);
+  };
+  return {
+    saved: () => groups,
+    /** @param {string[]} players @returns {string} the group's id */
+    save(name, players) {
+      keep(saveNamed(groups, { id: makeId(), name, players }));
+      return groups.find((g) => g.name === name.trim()).id;
+    },
+    remove(id) {
+      keep(removeSaved(groups, id));
+    },
+  };
+}

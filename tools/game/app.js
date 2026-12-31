@@ -3,7 +3,7 @@
  *  typing across the grid is never interrupted by a rebuild. */
 
 import * as T from '../shared/gametracker.js';
-import { BUILTIN_PRESETS, saveNamed, removeSaved, loadGroups, loadPresets } from '../shared/gamepresets.js';
+import { BUILTIN_PRESETS, saveNamed, removeSaved, groupSource, loadPresets } from '../shared/gamepresets.js';
 import { migrateLegacy } from '../shared/gamelegacy.js';
 import { el, clearNode, toast, uid, confirmDialog } from '../shared/ui.js';
 import { createStore } from '../shared/store.js';
@@ -13,13 +13,11 @@ import { setupDialog } from './setup.js';
 const store = createStore(undefined, { onError: (e) => toast(e.message) });
 const KEY = 'game';
 const PRESETS_KEY = 'game-presets';
-const GROUPS_KEY = 'game-groups';
 const SOUND_KEY = 'game-sound';
 
 const $ = (id) => document.getElementById(id);
 
 let presets = loadPresets(store.get(PRESETS_KEY, null));
-let groups = loadGroups(store.get(GROUPS_KEY, null));
 let book = T.loadBook(store.get(KEY, null));
 adoptLegacy();
 
@@ -78,18 +76,7 @@ function commit(fn, { structural = true } = {}) {
 const play = (fn, options) => commit((b) => T.updateActive(b, fn), options);
 
 const library = {
-  groups: {
-    saved: () => groups,
-    save(name, players) {
-      groups = saveNamed(groups, { id: uid(), name, players });
-      store.set(GROUPS_KEY, groups);
-      return groups.find((g) => g.name === name).id;
-    },
-    remove(id) {
-      groups = removeSaved(groups, id);
-      store.set(GROUPS_KEY, groups);
-    },
-  },
+  groups: groupSource(store, uid),
   presets: {
     builtin: () => BUILTIN_PRESETS.map((p) => ({ ...p, config: { ...T.DEFAULT_CONFIG, ...p.config } })),
     saved: () => presets,
@@ -106,14 +93,16 @@ const library = {
 };
 
 /** Set up a new game, starting from the open one's players and rules so a
- *  rematch is two taps. */
-async function newGame() {
+ *  rematch is two taps.
+ *  @param {string} [cancelText] the button that goes back to the open game */
+async function newGame(cancelText) {
   const last = game();
   const answer = await setupDialog({
     players: last ? last.players.map((p) => ({ name: p.name })) : [],
     name: T.nextGameName(book),
     config: last ? T.presetConfig(last) : T.DEFAULT_CONFIG,
     canCancel: Boolean(last),
+    cancelText,
     library,
     makeId: uid,
   });
@@ -341,7 +330,7 @@ $('reset-clock').addEventListener('click', () => play((g) => T.resetClock(g, Dat
 $('end-round').addEventListener('click', () => play((g) => T.endRound(g, Date.now())));
 
 $('game-select').addEventListener('change', (e) => commit((b) => T.selectGame(b, e.target.value, Date.now())));
-$('new-game').addEventListener('click', newGame);
+$('new-game').addEventListener('click', () => newGame());
 $('edit-setup').addEventListener('click', editSetup);
 $('delete-game').addEventListener('click', async () => {
   if (!(await confirmDialog(`Delete “${game().name}” and its scores?`, { confirmText: 'Delete', danger: true }))) return;
@@ -361,6 +350,9 @@ $('add-form').addEventListener('submit', (e) => {
 $('sound').checked = store.get(SOUND_KEY, true) !== false;
 $('sound').addEventListener('change', () => store.set(SOUND_KEY, $('sound').checked));
 
+// Landing here means a new game. The last one stays off the page, clock and beep
+// included, unless it is asked for.
+await newGame('Reload previous game');
+wasExpired = isExpired();
 render();
 setInterval(paint, 250);
-if (!game()) newGame();

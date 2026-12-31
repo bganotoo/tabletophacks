@@ -1,0 +1,116 @@
+/* Wizard Helper. Extends tools/shared/tools.css. */
+
+.wz-panel { max-width: 44rem; margin: 0 auto; }
+.wz-panel [hidden] { display: none; }
+.wz-note { color: var(--text-muted); font-size: 0.875rem; font-weight: 400; }
+
+/* ── Setup ──────────────────────────────────── */
+.wz-setup { max-width: 30rem; margin: 0 auto; }
+.wz-setup .setup-list { max-height: none; }
+.wz-setup .btn-small + .setup-hint { margin-top: 1rem; }
+
+/* ── The hand ───────────────────────────────── */
+.wz-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; }
+.wz-head h2 { font-size: 1.5rem; line-height: 1.3; }
+
+.wz-table { width: 100%; margin-top: 0.6rem; border-collapse: collapse; table-layout: fixed; }
+.wz-table thead th { padding: 0.2rem; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+.wz-table th:first-child { text-align: left; }
+.wz-table th:nth-child(2), .wz-table th:nth-child(3) { width: 4.75rem; }
+.wz-table th:nth-child(4) { width: 5rem; text-align: right; }
+.wz-table tbody tr { height: 3.4rem; border-top: 1px solid var(--border); }
+.wz-table td { padding: 0.2rem; }
+.wz-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.wz-name:hover { color: var(--accent-light); }
+.wz-dealer { display: block; font-size: 0.75rem; font-weight: 500; line-height: 1.2; color: var(--accent); }
+.wz-cell {
+  display: block;
+  width: 100%;
+  height: 2.9rem;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.wz-cell:hover { background: var(--card-hover); }
+.wz-active { border-color: var(--accent); background: var(--card-hover); }
+.wz-score { text-align: right; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.wz-score strong { display: block; font-size: 1.2rem; }
+.wz-made { color: var(--ok); }
+.wz-missed { color: var(--danger); }
+.wz-made, .wz-missed { font-size: 0.85rem; }
+
+.wz-warning { margin-top: 0.6rem; color: var(--danger); }
+.wz-pad { margin-top: 0.8rem; }
+.wz-ask { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+/* Seven across keeps the 21 numbers of a last hand to three rows. */
+.wz-numbers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.4rem; }
+.wz-number {
+  height: 3.25rem;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #16162a;
+  background: #f5f5f0;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  /* Quick taps on neighbouring numbers must not zoom the page. */
+  touch-action: manipulation;
+}
+.wz-number:hover { background: #fff; }
+.wz-number[aria-pressed='true'] { background: var(--accent); }
+.wz-next { width: 100%; min-height: 3.25rem; margin-top: 1rem; font-size: 1.1rem; }
+.wz-panel > .run-bar { margin-top: 1.25rem; }
+
+/* ── Score sheet ────────────────────────────── */
+.wz-sheet { margin-top: 1.5rem; }
+.wz-sheet h2 { font-size: 1.15rem; }
+.wz-scroll { margin-top: 0.4rem; overflow-x: auto; }
+.wz-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.wz-sheet th, .wz-sheet td { padding: 0.25rem; text-align: right; border-top: 1px solid var(--border); line-height: 1.25; }
+.wz-sheet thead th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; border-top: 0; }
+.wz-sheet th:first-child { width: 3.5rem; text-align: left; }
+.wz-sheet tbody .btn { width: 100%; padding-inline: 0; }
+.wz-fixing { background: var(--card-hover); }
+
+/* ── Result ─────────────────────────────────── */
+.wz-result { margin-bottom: 1rem; padding: 1rem; background: var(--card); border: 1px solid var(--accent); border-radius: 12px; }
+.wz-result h2 { font-size: 1.5rem; line-height: 1.3; overflow-wrap: anywhere; }
+.wz-standings { list-style: none; margin-top: 0.5rem; }
+.wz-standings li { display: flex; gap: 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.wz-place { width: 1.2rem; color: var(--text-muted); }
+.wz-who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* For screen readers only; the page shows the same thing. */
+.wz-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 560px) {
+  .wz-panel { padding: 0.8rem; }
+  .wz-table th:nth-child(2), .wz-table th:nth-child(3) { width: 4rem; }
+  .wz-table th:nth-child(4) { width: 4rem; }
+  .wz-sheet th:first-child { width: 2.9rem; }
+  /* The change goes under the total, so six players fit. */
+  .wz-sheet td span { display: block; }
+}

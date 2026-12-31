@@ -105,6 +105,9 @@ export function newGame(state) {
   return { ...state, players: state.players.map((p) => ({ id: p.id, name: p.name, ...freshTrip })) };
 }
 
+/** Whether anyone has a city yet. */
+export const isStarted = (state) => state.players.some((p) => p.home || p.from || p.to || p.roll);
+
 function rollCity(player, roll, rng) {
   const dice = rollDice(rng);
   const city = lookup(CITY_TABLES[roll.regionName], dice);

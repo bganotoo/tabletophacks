@@ -112,7 +112,7 @@ const KNOWN = [
     name: 'rail-baron',
     tool: 'Rail Baron Helper',
     href: '/games/rail-baron/',
-    label: 'Current game',
+    label: 'Last game',
     detail: (v) => (Array.isArray(v?.players) ? plural(v.players.length, 'player') : ''),
   },
   {
@@ -126,15 +126,22 @@ const KNOWN = [
     name: 'qwixx',
     tool: 'Qwixx Helper',
     href: '/games/qwixx/',
-    label: 'Current game',
+    label: 'Last game',
     detail: (v) => (Array.isArray(v?.boards) ? plural(v.boards.length, 'board') : ''),
   },
   {
     name: '20-express',
     tool: '20 Express Helper',
     href: '/games/20-express/',
-    label: 'Current game',
+    label: 'Last game',
     detail: (v) => (Array.isArray(v?.boards) ? plural(v.boards.length, 'train') : ''),
+  },
+  {
+    name: 'wizard',
+    tool: 'Wizard Helper',
+    href: '/games/wizard/',
+    label: 'Last game',
+    detail: (v) => (Array.isArray(v?.players) ? plural(v.players.length, 'player') : ''),
   },
   {
     name: 'notices',

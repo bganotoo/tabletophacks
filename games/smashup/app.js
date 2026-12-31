@@ -22,9 +22,13 @@ const options = byId('options');
 const pairList = byId('pairs');
 const setupNote = byId('setup-note');
 const setList = byId('sets');
+const previousBtn = byId('previous-btn');
 const playerInputs = [...document.querySelectorAll('input[name="players"]')];
 
-let state = readState(store.get(KEY, null), newSeed());
+const saved = store.get(KEY, null);
+/** The line-ups from the last visit, until they are reloaded. */
+let previous = saved && readState(saved, newSeed());
+let state = previous ? newDeal(previous, newSeed()) : readState(null, newSeed());
 let lineups = [];
 
 function save(next) {
@@ -100,6 +104,8 @@ function renderDeal() {
       onclick: () => { save({ ...state, option: i }); showOption(i); },
     }, el('strong', {}, `Option ${i + 1}`), el('span', {}, balance(lineup.gap)))));
   showOption(state.option);
+  // Other factions would deal other line-ups from the same seed.
+  previousBtn.hidden = !previous || state.sets !== previous.sets || state.off !== previous.off;
   byId('deal-btn').disabled = !lineups.length;
   if (!lineups.length) {
     const need = state.players * 2;
@@ -171,12 +177,18 @@ for (const input of playerInputs) {
   });
 }
 byId('deal-btn').addEventListener('click', () => deal());
+previousBtn.addEventListener('click', () => {
+  save(previous);
+  previous = null;
+  renderDeal();
+  byId('deal-btn').focus({ preventScroll: true });
+});
 byId('all-sets-btn').addEventListener('click', () => { save(setAllSets(state, true)); syncSettings(); });
 byId('base-only-btn').addEventListener('click', () => { save(setAllSets(state, false)); syncSettings(); });
 byId('enable-all-btn').addEventListener('click', () => { save({ ...state, off: [] }); syncSettings(); });
 window.addEventListener('hashchange', () => route());
 
 buildSettings();
-// Keep the seed from the first visit, so a reload shows the same line-ups.
+// Save the deal at once: it may be played without another tap here.
 save(state);
 route({ focus: false });

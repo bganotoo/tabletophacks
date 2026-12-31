@@ -1057,7 +1057,7 @@ input.quiet-input[type='text']:focus { background: var(--background); border-col
 
 .dialog .btn-danger { border-color: var(--danger); color: var(--danger); }
 
-/* ── Game setup dialog (tools/game/setup.js) ── */
+/* ── Game setup (tools/game/setup.js, roster.js) ── */
 .setup { width: min(30rem, calc(100% - 2rem)); padding: 1.5rem; }
 .setup::backdrop { background: rgba(0, 0, 0, 0.85); }
 .setup [hidden] { display: none; }

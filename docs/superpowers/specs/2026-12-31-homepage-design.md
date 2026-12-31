@@ -28,6 +28,7 @@ permission having been sought. The page carries a line saying so.
 | Smash Up | AEG | https://alderacstore.com/smash-up-base-game/ |
 | Qwixx | Gamewright | https://gamewright.com/product/Qwixx |
 | 20 Express | Blue Orange | https://casualgamerevolution.com/node/238 |
+| Wizard | U.S. Games Systems | https://www.usgamesinc.com/Cards_and_Games/wizard-card-games/original-wizard-r-card-game.html |
 
 Each was trimmed, resized to 520px tall, and saved as WebP. The Qwixx box also
 had its white background masked out.

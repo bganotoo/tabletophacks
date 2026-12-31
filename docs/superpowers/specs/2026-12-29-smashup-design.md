@@ -14,6 +14,7 @@ an even game, with a name, difficulty, and strategy for every pair.
   base game is on at first.
 - Player count, settings, seed, chosen option, and name refreshes per pair are saved under `th:smashup:v1`.
   Line-ups are not stored: the same seed and settings always give the same ones.
+  Opening the page deals new ones (see `2026-12-31-new-game-on-landing-design.md`).
   A new deal clears the name refreshes.
 
 ## Pair information

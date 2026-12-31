@@ -9,6 +9,7 @@ import {
 } from './qwixx.js';
 import { el, clearNode, toast, uid, confirmDialog } from '../../tools/shared/ui.js';
 import { createStore } from '../../tools/shared/store.js';
+import { gameSlot } from '../../tools/shared/gameslot.js';
 
 const store = createStore(undefined, { onError: (e) => toast(e.message) });
 const KEY = 'qwixx';
@@ -21,13 +22,16 @@ const result = byId('result');
 const undoBtn = byId('undo-btn');
 const endBtn = byId('end-btn');
 const newBtn = byId('new-btn');
+const previousBtn = byId('previous-btn');
 const statusLine = byId('status');
 
 const NAMES = { red: 'Red', yellow: 'Yellow', green: 'Green', blue: 'Blue' };
 const REASONS = { locks: 'Two rows are locked.', penalties: 'Someone took a fourth penalty.', called: 'You ended the game.' };
 
-let state = store.get(KEY, null);
-if (!isValidGame(state)) state = addBoard(createGame(), { id: uid() });
+const slot = gameSlot(store, KEY, {
+  isValid: isValidGame, isStarted, create: () => addBoard(createGame(), { id: uid() }), renew: newGame,
+});
+let state = slot.opening;
 let active = state.boards[0].id;
 const undo = [];
 
@@ -35,7 +39,7 @@ const minus = (n) => String(n).replace('-', '−');
 
 function save(next) {
   state = next;
-  store.set(KEY, state);
+  slot.save(state);
 }
 
 /** @param {object} next @param {string} [message] for screen readers */
@@ -221,6 +225,7 @@ function render() {
   undoBtn.disabled = !undo.length;
   endBtn.disabled = !isStarted(state) || Boolean(outcome(state));
   newBtn.disabled = !isStarted(state);
+  previousBtn.hidden = !slot.previous(state);
   if (focused) document.querySelector(`[data-key="${focused}"]`)?.focus({ preventScroll: true });
 }
 
@@ -252,10 +257,18 @@ endBtn.addEventListener('click', () => {
   result.scrollIntoView({ block: 'nearest' });
 });
 
+previousBtn.addEventListener('click', () => {
+  save(slot.reload());
+  undo.length = 0;
+  active = state.boards[0].id;
+  render();
+  statusLine.textContent = 'Previous game reloaded.';
+});
+
 newBtn.addEventListener('click', async () => {
   // A finished game has nothing left to lose, and Undo still brings it back.
   if (outcome(state) || await confirmDialog('Start a new game? Every board is cleared.', { confirmText: 'New game', danger: true })) {
-    commit(newGame(state), 'New game.');
+    commit(slot.renew(state), 'New game.');
   }
 });
 

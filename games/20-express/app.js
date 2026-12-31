@@ -8,6 +8,7 @@ import {
 } from './twentyexpress.js';
 import { el, clearNode, toast, uid, confirmDialog } from '../../tools/shared/ui.js';
 import { createStore } from '../../tools/shared/store.js';
+import { gameSlot } from '../../tools/shared/gameslot.js';
 
 const store = createStore(undefined, { onError: (e) => toast(e.message) });
 const KEY = '20-express';
@@ -19,10 +20,13 @@ const sheet = byId('board');
 const result = byId('result');
 const undoBtn = byId('undo-btn');
 const newBtn = byId('new-btn');
+const previousBtn = byId('previous-btn');
 const statusLine = byId('status');
 
-let state = store.get(KEY, null);
-if (!isValidGame(state)) state = addBoard(createGame(), { id: uid() });
+const slot = gameSlot(store, KEY, {
+  isValid: isValidGame, isStarted, create: () => addBoard(createGame(), { id: uid() }), renew: newGame,
+});
+let state = slot.opening;
 let active = state.boards[0].id;
 const undo = [];
 
@@ -39,7 +43,7 @@ const face = (tile) => (tile === WILD ? star() : String(tile));
 
 function save(next) {
   state = next;
-  store.set(KEY, state);
+  slot.save(state);
 }
 
 /** @param {object} next @param {string} [message] for screen readers */
@@ -220,6 +224,7 @@ function render() {
   renderResult();
   undoBtn.disabled = !undo.length;
   newBtn.disabled = !isStarted(state);
+  previousBtn.hidden = !slot.previous(state);
   if (focused) document.querySelector(`[data-key="${focused}"]`)?.focus({ preventScroll: true });
 }
 
@@ -245,10 +250,18 @@ undoBtn.addEventListener('click', () => {
   statusLine.textContent = 'Undone.';
 });
 
+previousBtn.addEventListener('click', () => {
+  save(slot.reload());
+  undo.length = 0;
+  active = state.boards[0].id;
+  render();
+  statusLine.textContent = 'Previous game reloaded.';
+});
+
 newBtn.addEventListener('click', async () => {
   // A finished game has nothing left to lose, and Undo still brings it back.
   if (isOver(state) || await confirmDialog('Start a new game? Every train is emptied.', { confirmText: 'New game', danger: true })) {
-    commit(newGame(state), 'New game.');
+    commit(slot.renew(state), 'New game.');
   }
 });
 

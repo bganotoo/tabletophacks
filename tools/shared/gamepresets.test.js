@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILTIN_PRESETS, configFor, saveNamed, removeSaved, loadGroups, loadPresets, isValidPresetConfig } from './gamepresets.js';
+import { BUILTIN_PRESETS, configFor, saveNamed, removeSaved, loadGroups, groupSource, loadPresets, isValidPresetConfig } from './gamepresets.js';
 import { DEFAULT_CONFIG } from './gametracker.js';
 
 test('every built-in preset is named once and playable', () => {
@@ -44,4 +44,17 @@ test('loading keeps usable entries and drops the rest', () => {
     assert.deepEqual(loadGroups(junk), []);
     assert.deepEqual(loadPresets(junk), []);
   }
+});
+
+test('groupSource saves, replaces, and removes groups, and stores each change', () => {
+  const kept = { 'game-groups': [{ id: 'a', name: 'Friday', players: ['Ann'] }, null] };
+  const store = { get: (key, fallback) => kept[key] ?? fallback, set: (key, value) => { kept[key] = value; } };
+  const groups = groupSource(store, () => 'b');
+  assert.equal(groups.saved().length, 1);
+  assert.equal(groups.save(' friday ', ['Ben']), 'a');
+  assert.equal(groups.save('Sunday', ['Cy', 'Di']), 'b');
+  assert.deepEqual(kept['game-groups'], [{ id: 'a', name: 'friday', players: ['Ben'] }, { id: 'b', name: 'Sunday', players: ['Cy', 'Di'] }]);
+  groups.remove('a');
+  assert.deepEqual(kept['game-groups'], groups.saved());
+  assert.deepEqual(groups.saved().map((g) => g.id), ['b']);
 });

@@ -185,6 +185,7 @@
   .tx-loco { width: 2.25rem; height: 1.4rem; }
   .tx-panel > .run-bar { display: grid; grid-template-columns: repeat(3, 1fr); }
   .tx-panel > .run-bar .btn { padding-inline: 0.3rem; }
+  #previous-btn { grid-column: 1 / -1; }
 }
 @media (max-width: 359px) {
   .tx-car { font-size: 0.95rem; }

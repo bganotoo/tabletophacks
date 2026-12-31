@@ -152,6 +152,7 @@
   .qx-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .qx-cell { height: 2.75rem; }
   .qx-panel > .run-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  #previous-btn { grid-column: 1 / -1; }
 }
 /* A phone on its side: the whole sheet fits the short screen. */
 @media (max-height: 480px) and (min-width: 561px) {
