@@ -18,7 +18,7 @@ opening the page to an empty one would hide the preparation.
 
 | Page | New game on landing | The last game |
 |------|---------------------|---------------|
-| Qwixx, 20 Express, Rail Baron | Blank boards, through `gameslot.js` | Button beside New game |
+| Qwixx, 20 Express, Rail Baron, Five Crowns | Blank boards, through `gameslot.js` | Button beside New game |
 | Wizard | "Who is playing?" | Button in place of Cancel; Undo after starting |
 | Game Tracker | Setup dialog, with nothing behind it | Button in place of Cancel; also in the game list |
 | Smash Up | A new deal | "Reload previous line-ups" |

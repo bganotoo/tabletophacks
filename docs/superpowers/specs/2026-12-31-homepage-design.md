@@ -29,6 +29,7 @@ permission having been sought. The page carries a line saying so.
 | Qwixx | Gamewright | https://gamewright.com/product/Qwixx |
 | 20 Express | Blue Orange | https://casualgamerevolution.com/node/238 |
 | Wizard | U.S. Games Systems | https://www.usgamesinc.com/Cards_and_Games/wizard-card-games/original-wizard-r-card-game.html |
+| Five Crowns | PlayMonster | https://www.playmonster.com/product/five-crowns/ |
 
-Each was trimmed, resized to 520px tall, and saved as WebP. The Qwixx box also
-had its white background masked out.
+Each was trimmed, resized to 520px tall, and saved as WebP. The Qwixx and Five
+Crowns boxes also had their white backgrounds masked out.

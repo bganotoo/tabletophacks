@@ -1,7 +1,7 @@
 {
   "name": "Tabletop Hacks",
   "short_name": "Tabletop Hacks",
-  "description": "Free helpers for Rail Baron, Smash Up, Qwixx, 20 Express, and Wizard, plus random generators, dice, initiative, and a game tracker for tabletop nights. No account.",
+  "description": "Free helpers for Rail Baron, Smash Up, Qwixx, 20 Express, Wizard, and Five Crowns, plus random generators, dice, initiative, and a game tracker for tabletop nights. No account.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

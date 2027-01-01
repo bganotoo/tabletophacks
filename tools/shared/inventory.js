@@ -144,6 +144,13 @@ const KNOWN = [
     detail: (v) => (Array.isArray(v?.players) ? plural(v.players.length, 'player') : ''),
   },
   {
+    name: 'five-crowns',
+    tool: 'Five Crowns Score Sheet',
+    href: '/games/five-crowns/',
+    label: 'Last game',
+    detail: (v) => (Array.isArray(v?.players) ? plural(v.players.length, 'player') : ''),
+  },
+  {
     name: 'notices',
     tool: null,
     href: null,
